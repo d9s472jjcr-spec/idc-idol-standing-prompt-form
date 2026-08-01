@@ -2,66 +2,125 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="アイドルゲーム全身立ち絵用のChatGPT画像生成プロンプトを作成する独立フォーム" />
+  <meta name="color-scheme" content="dark" />
   <title>IDC Idol Standing Prompt Form</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="app-header">
-    <div>
-      <p class="eyebrow">IDC / Independent Tool</p>
-      <h1>アイドルゲーム立ち絵<br class="mobile-only" />プロンプトフォーム</h1>
-      <p class="subtitle">キャラクターとシーンを選び、ChatGPTへ貼り付ける文章を1つ生成します。</p>
-    </div>
-    <div class="progress-card" aria-live="polite">
-      <span>入力進捗</span>
-      <strong id="progress-text">0 / 0</strong>
-      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
-    </div>
-  </header>
-
-  <main class="app-shell">
-    <nav id="tab-nav" class="tab-nav" aria-label="入力カテゴリ"></nav>
-
-    <section id="panel-intro" class="panel active" data-panel="intro">
-      <div class="hero-card">
-        <h2>使い方</h2>
-        <ol>
-          <li>「顔・目・肌」から「シーン」まで順に選択します。</li>
-          <li>「生成」で最終プロンプトを作成します。</li>
-          <li>全文をChatGPTへ貼り付けて画像を生成します。</li>
-          <li>プロンプトと画像をGoogleドライブの同じ日時フォルダへ保存します。</li>
-        </ol>
-        <p class="note">画風、品質指定、ネガティブ制約、衣装の装飾・靴・アクセサリーはツールが自動で補います。</p>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-copy">
+        <p class="eyebrow">IDC / INDEPENDENT TOOL</p>
+        <h1>Idol Standing<br />Prompt Form</h1>
+        <p class="lead">キャラクターとシーンを選び、ChatGPTへそのまま渡せるアイドルゲーム全身立ち絵用プロンプトを生成します。</p>
       </div>
+      <div class="master-meta" aria-label="Master情報">
+        <span class="master-version-badge">MASTER v0.1</span>
+        <span>Character <code>v0.1.0</code></span>
+        <span>Scene <code>v0.1.0</code></span>
+        <div class="meta-progress" aria-live="polite">
+          <span>入力進捗</span>
+          <strong id="progress-text">0 / 0</strong>
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="フォーム操作">
+      <nav id="tab-nav" class="page-tabs" aria-label="入力カテゴリ"></nav>
+      <p id="status-message" class="status-message" aria-live="polite">Masterデータを読み込んでいます…</p>
     </section>
 
-    <div id="dynamic-panels"></div>
-
-    <section id="panel-generate" class="panel" data-panel="generate">
-      <div class="generate-card">
-        <div>
-          <p class="eyebrow">OUTPUT</p>
-          <h2>ChatGPT投入用プロンプト</h2>
-          <p>未入力項目がある場合は生成できません。</p>
+    <div class="content-grid">
+      <main class="form-panel">
+        <div class="page-context">
+          <strong id="current-page-label">基本情報</strong>
+          <span id="current-page-step">1 / 7</span>
         </div>
-        <div class="action-row">
-          <button id="generate-button" class="button primary" type="button">プロンプトを生成</button>
-          <button id="copy-button" class="button" type="button" disabled>コピー</button>
-          <button id="download-button" class="button" type="button" disabled>prompt.txt</button>
-          <button id="reset-button" class="button danger" type="button">入力をリセット</button>
-        </div>
-        <p id="status-message" class="status-message" aria-live="polite"></p>
-        <textarea id="prompt-output" rows="28" readonly placeholder="ここに最終プロンプトが表示されます。"></textarea>
-      </div>
-    </section>
-  </main>
 
-  <footer>
-    <span>Character Master v0.1.0 / Scene Master v0.1.0</span>
-    <span>localStorage: <code>idspf:v0.1:form-state</code></span>
-  </footer>
+        <section id="panel-intro" class="panel active" data-panel="intro">
+          <div class="section-context">
+            <strong>使い方</strong>
+            <span>入力内容はこのブラウザ内だけに保存</span>
+          </div>
+          <div class="field-list intro-list">
+            <article class="field-card intro-card">
+              <p class="eyebrow">STEP 01</p>
+              <h2>キャラクターを選ぶ</h2>
+              <p>顔・目・肌、髪、体格、衣装を順番に選択します。</p>
+            </article>
+            <article class="field-card intro-card">
+              <p class="eyebrow">STEP 02</p>
+              <h2>シーンを選ぶ</h2>
+              <p>表情、ポーズ、背景、照明を選択します。構図は人物1人の全身立ち絵で固定です。</p>
+            </article>
+            <article class="field-card intro-card">
+              <p class="eyebrow">STEP 03</p>
+              <h2>プロンプトを生成</h2>
+              <p>右側のプレビューから全文をコピー、または日時付きのprompt.txtとして保存します。</p>
+            </article>
+            <article class="field-card intro-card accent-card">
+              <p class="eyebrow">AUTOMATIC</p>
+              <h2>ツールが自動で補うもの</h2>
+              <p>固定画風、品質指定、ネガティブ制約、衣装の装飾・シルエット・靴・アクセサリー。</p>
+            </article>
+          </div>
+        </section>
+
+        <div id="dynamic-panels"></div>
+
+        <section id="panel-generate" class="panel" data-panel="generate">
+          <div class="section-context">
+            <strong>生成</strong>
+            <span>未入力項目がある場合は該当ページへ戻ります</span>
+          </div>
+          <div class="field-list">
+            <article class="field-card output-guide-card">
+              <p class="eyebrow">OUTPUT</p>
+              <h2>ChatGPT投入用プロンプト</h2>
+              <p>右側の「プロンプトを生成」を押すと、最終文章がプレビュー欄へ表示されます。</p>
+              <p class="field-note">スマートフォンではプレビューがこの入力欄の下に表示されます。</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="preview-panel" aria-label="出力プレビュー">
+        <p class="eyebrow">LIVE PREVIEW</p>
+        <h2>出力プレビュー</h2>
+        <div id="validation-summary" class="status-banner warning">入力を完了してください</div>
+
+        <details class="audit-details" open>
+          <summary>選択内容</summary>
+          <div id="selection-summary" class="selection-summary">
+            <p class="summary-empty">まだ選択されていません。</p>
+          </div>
+        </details>
+
+        <div class="export-row">
+          <button id="generate-button" class="primary" type="button">プロンプトを生成</button>
+          <button id="copy-button" class="secondary" type="button" disabled>コピー</button>
+          <button id="download-button" class="secondary" type="button" disabled>prompt.txt</button>
+        </div>
+
+        <textarea id="prompt-output" rows="22" readonly placeholder="ここに最終プロンプトが表示されます。"></textarea>
+      </aside>
+    </div>
+
+    <footer class="app-footer">
+      <span>Character Master v0.1.0 / Scene Master v0.1.0</span>
+      <span>localStorage: <code>idspf:v0.1:form-state</code></span>
+    </footer>
+  </div>
+
+  <nav class="bottom-dock" aria-label="ページ移動">
+    <button id="previous-button" class="dock-button" type="button">← 戻る</button>
+    <button id="reset-button" class="dock-button" type="button">リセット</button>
+    <button id="dock-generate-button" class="dock-button primary" type="button">生成</button>
+    <button id="next-button" class="dock-button" type="button">次へ →</button>
+  </nav>
 
   <script type="module" src="./src/app.js"></script>
 </body>
