@@ -5,8 +5,8 @@ const STYLE_LOCK = [
   '完全な2Dアニメイラストとして描く。',
   '細く滑らかな色付き線画を使い、純黒の太い輪郭線を極力避ける。',
   'セル塗りを基礎に、必要な箇所だけ柔らかなグラデーションと控えめな環境光を重ねる。',
-  '顔は写実ではなく洗練されたアニメ記号化表現とし、瞳は大きく多層的で透明感を持たせる。',
-  '肌は高明度で滑らかなアニメ肌とし、毛穴、写実的な皮膚凹凸、プラスチック状の強い艶を描かない。',
+  '顔は写実ではなく洗練されたアニメ記号化表現とし、瞳は多層的で透明感を持たせる。目の大きさは選択値を優先する。',
+  '肌は滑らかなアニメ肌とし、選択された肌色を保つ。毛穴、写実的な皮膚凹凸、プラスチック状の強い艶を描かない。',
   '人物の顔、髪、衣装、手、脚、靴を全身で均一な品質に仕上げる。'
 ].join('\n');
 
@@ -16,7 +16,8 @@ const QUALITY_CONSTRAINTS = [
   'キャラクターを主役として明瞭に描き、顔、髪、衣装、手足、靴を欠損させない。',
   '手指、腕、脚、足、靴を自然につなぎ、余分な指や手足を作らない。',
   '衣装は身体へ自然に接続し、装飾や靴を浮かせたり融合させたりしない。',
-  '選択された顔、髪、体格、衣装、表情、ポーズ、背景、照明を優先する。'
+  '選択された顔、髪、体格、衣装、表情、ポーズ、背景、照明を優先する。',
+  '体型、バスト、ヒップは選択値に従う自然な全身シルエットとして表現し、過度に性的に強調しない。'
 ].join('\n');
 
 const NEGATIVE_CONSTRAINTS = [
@@ -30,6 +31,17 @@ let characterMaster;
 let sceneMaster;
 let state = loadState();
 let generatedPrompt = '';
+let generatedTimestamp = '';
+
+const DRIVE_PARENT_FOLDER = 'IDC_Idol_Standing_Artifacts';
+
+function buildSaveInstructions(timestamp) {
+  return [
+    `画像生成後、Googleドライブの「${DRIVE_PARENT_FOLDER}」直下に「${timestamp}」フォルダを作成する。`,
+    `この依頼文全文を「${timestamp}_prompt.txt」、生成画像を「${timestamp}_image.png」として同じフォルダへ保存する。`,
+    'Googleドライブ連携を利用できない場合は、保存したと表現しない。'
+  ].join('\n');
+}
 
 const tabLabels = {
   intro: '基本情報',
@@ -172,6 +184,7 @@ function selectOption(itemId, optionId) {
   applyUnderwearRules({ announce: true });
   saveState();
   generatedPrompt = '';
+  generatedTimestamp = '';
   document.querySelector('#prompt-output').value = '';
   document.querySelector('#copy-button').disabled = true;
   document.querySelector('#download-button').disabled = true;
@@ -267,14 +280,15 @@ function generatePrompt() {
     return;
   }
 
-  generatedPrompt = compilePrompt();
+  generatedTimestamp = formatTimestamp(new Date());
+  generatedPrompt = compilePrompt(generatedTimestamp);
   document.querySelector('#prompt-output').value = generatedPrompt;
   document.querySelector('#copy-button').disabled = false;
   document.querySelector('#download-button').disabled = false;
   setStatus('最終プロンプトを生成しました。', 'success');
 }
 
-function compilePrompt() {
+function compilePrompt(timestamp) {
   const byId = buildItemIndex();
   const selected = (itemId) => {
     const item = byId.get(itemId);
@@ -310,7 +324,7 @@ function compilePrompt() {
   const underwear = state.outfit_category === 'underwear';
   const safetyBlock = underwear ? `\n\n【下着カテゴリ安全条件】\n20歳以上の成人女性として描く。\n一般的で不透明な下着を着用した、非性的な衣装資料・キャラクター資料として描く。\n自然な直立姿勢、ニュートラルまたは自然な微笑み、白背景、明るいスタジオ照明。\n胸部や臀部を強調しない。未成年表現、挑発的な演出、透け、脱衣途中、衣服をずらす表現、フェティッシュまたは性的な演出を含めない。` : '';
 
-  return `次の条件に従って、画像を1枚生成してください。\n\n【REQUEST】\n${fixed}。\n\n【STYLE】\n${STYLE_LOCK}\n\n【CHARACTER：顔・目・肌】\n${face}。\n\n【CHARACTER：髪】\n${hair}。\n\n【CHARACTER：体格】\n${body}。\n\n【OUTFIT】\n${outfit}。\n\n【SCENE】\n${scene}。${safetyBlock}\n\n【QUALITY CONSTRAINTS】\n${QUALITY_CONSTRAINTS}\n\n【NEGATIVE CONSTRAINTS】\n${NEGATIVE_CONSTRAINTS}`;
+  return `次の条件に従って、画像を1枚生成してください。\n\n【REQUEST】\n${fixed}。\n\n【STYLE】\n${STYLE_LOCK}\n\n【CHARACTER：顔・目・肌】\n${face}。\n\n【CHARACTER：髪】\n${hair}。\n\n【CHARACTER：体格】\n${body}。\n\n【OUTFIT】\n${outfit}。\n\n【SCENE】\n${scene}。${safetyBlock}\n\n【QUALITY CONSTRAINTS】\n${QUALITY_CONSTRAINTS}\n\n【NEGATIVE CONSTRAINTS】\n${NEGATIVE_CONSTRAINTS}\n\n【SAVE】\n${buildSaveInstructions(timestamp)}`;
 }
 
 function buildItemIndex() {
@@ -337,7 +351,7 @@ async function copyPrompt() {
 
 function downloadPrompt() {
   if (!generatedPrompt) return;
-  const timestamp = formatTimestamp(new Date());
+  const timestamp = generatedTimestamp || formatTimestamp(new Date());
   const blob = new Blob([generatedPrompt], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
@@ -354,6 +368,7 @@ function resetForm() {
   if (!window.confirm('すべての入力を削除しますか？')) return;
   state = {};
   generatedPrompt = '';
+  generatedTimestamp = '';
   localStorage.removeItem(STORAGE_KEY);
   document.querySelector('#prompt-output').value = '';
   document.querySelector('#copy-button').disabled = true;
