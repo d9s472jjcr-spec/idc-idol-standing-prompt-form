@@ -113,6 +113,7 @@
 
 ## Art Direction v0.3.1
 
+- State is `adopted / published / representative image QA passed`.
 - v0.3.1 is an immutable additive version; v0.3 remains available and unchanged.
 - Product scope stays at one character, complete full-body framing, 22 inputs, 10 expressions, 4 lighting options, and the existing Master/storage compatibility boundary.
 - The correction is limited to eye geometry, upper eyelashes, nose rendering, and their manual QA checks.

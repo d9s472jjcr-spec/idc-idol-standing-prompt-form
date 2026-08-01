@@ -101,6 +101,7 @@ assert.ok(appSource.includes("classList.toggle('preview-visible', previewVisible
 assert.ok(!appSource.includes("intro: '基本情報'"));
 
 assert.ok(indexSource.includes('v0.3.1-art-direction'));
+assert.ok(indexSource.includes('Style v0.3.1'));
 assert.ok(indexSource.includes('id="art-direction-qa"'));
 assert.ok(indexSource.includes('チェック完了は画像の採用・公開を意味しません'));
 assert.ok(indexSource.includes('<span id="current-page-step">1 / 4</span>'));
@@ -110,7 +111,7 @@ assert.ok(!indexSource.includes('>基本情報<'));
 assert.ok(stylesSource.includes('.content-grid.preview-visible'));
 assert.ok(stylesSource.includes('.preview-panel[hidden] { display: none; }'));
 
-assert.ok(specification.includes('candidate / representative image QA passed / publication pending'));
+assert.ok(specification.includes('adopted / published / representative image QA passed'));
 assert.ok(specification.includes('髪、手足、衣装を画面外へ切る構図'));
 assert.ok(specification.includes('localStorageキー`idspf:v0.2:form-state`を維持'));
 
