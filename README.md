@@ -28,6 +28,8 @@ python3 -m http.server 4173
 ## MVP機能
 
 - Character Master / Scene Master駆動フォーム
+- 基本情報ページを置かない4ページ構成（顔・目・肌・髪／体格・衣装／シーン／生成）
+- Promptプレビュー、コピー、TXT出力、生成後QAは生成ページだけに表示
 - 単一選択のみ
 - 必須入力チェックと進捗表示
 - ブラウザ内入力保存
@@ -36,6 +38,18 @@ python3 -m http.server 4173
 - 日時秒ファイル名の`prompt.txt`ダウンロード
 - Googleドライブ保存用`SAVE`ブロックの自動付与
 - 下着カテゴリの成人・非性的な安全制御
+
+## Art Direction v0.3 ローカル候補
+
+- 状態: `local candidate / 未採用 / 未公開`
+- 固定画風候補: `idol-standing-style-v0.3-art-direction`
+- 人物1人・全身立ち絵、必須22項目を維持
+- Character / Scene MasterとlocalStorageキーを変更しない
+- 表情10件、ポーズ29件、背景10件、照明4件、衣装8件へ決定的な選択肢連動ディレクションを定義
+- 生成後に17項目の目視QAを表示
+- 仕様: `docs/specifications/art-direction-v0.3.md`
+
+画面外への身体の切り取り、複数人物、選択値から導けない雨・汗・素材などは、現行全身立ち絵モードへ混在させません。
 
 ## 保存運用
 
@@ -72,7 +86,16 @@ https://d9s472jjcr-spec.github.io/idc-idol-standing-prompt-form/
 - ブラウザ動作試験: 39 / 39 合格
 - Master・参照整合検査: 87 / 87 合格
 - レポート: `docs/testing/browser_test_report_2026-08-01.md`
+- Art Direction v0.3回帰検査: 61選択肢対応、17 QA項目、互換性境界に合格
+- Art Direction v0.3ローカル実ブラウザー検査: 4ページ構成、生成ページ限定Prompt UI、通常、ステージ、下着安全、海辺・夕景、390px幅に合格
+- v0.3レポート: `docs/testing/art_direction_v0.3_local_candidate_report_2026-08-01.md`
+
+Node.jsが利用できる環境では、次のコマンドでv0.3回帰検査を実行します。
+
+```bash
+node tests/art-direction-v0.3.test.mjs
+```
 
 ## 現在地
 
-独立実装、Master反映、ブラウザ通し試験、プロンプト競合修正まで完了しました。次はGitHub Pages公開、代表プロンプトによる画像生成QA、Googleドライブ保存フローの実地確認です。
+公開版はSTYLE LOCK v0.2です。ローカル候補ブランチではArt Direction v0.3の仕様、Prompt、QA UIを実装し、静的回帰と実ブラウザー検査に合格していますが、未採用・未公開です。次は代表Promptによる画像生成QAを独立して行い、その結果を確認してから候補の採用や公開可否を判断します。

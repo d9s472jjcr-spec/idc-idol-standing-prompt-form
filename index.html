@@ -20,7 +20,7 @@
         <span class="master-version-badge">MASTER v0.1</span>
         <span>Character <code>v0.1.0</code></span>
         <span>Scene <code>v0.1.0</code></span>
-        <span>Style <code>v0.2-central-target</code></span>
+        <span>Style <code>v0.3-art-direction</code></span>
         <div class="meta-progress" aria-live="polite">
           <span>入力進捗</span>
           <strong id="progress-text">0 / 0</strong>
@@ -37,38 +37,9 @@
     <div class="content-grid">
       <main class="form-panel">
         <div class="page-context">
-          <strong id="current-page-label">基本情報</strong>
-          <span id="current-page-step">1 / 7</span>
+          <strong id="current-page-label">顔・目・肌・髪</strong>
+          <span id="current-page-step">1 / 4</span>
         </div>
-
-        <section id="panel-intro" class="panel active" data-panel="intro">
-          <div class="section-context">
-            <strong>使い方</strong>
-            <span>入力内容はこのブラウザ内だけに保存</span>
-          </div>
-          <div class="field-list intro-list">
-            <article class="field-card intro-card">
-              <p class="eyebrow">STEP 01</p>
-              <h2>キャラクターを選ぶ</h2>
-              <p>顔・目・肌、髪、体格、衣装を順番に選択します。</p>
-            </article>
-            <article class="field-card intro-card">
-              <p class="eyebrow">STEP 02</p>
-              <h2>シーンを選ぶ</h2>
-              <p>表情、ポーズ、背景、照明を選択します。構図は人物1人の全身立ち絵で固定です。</p>
-            </article>
-            <article class="field-card intro-card">
-              <p class="eyebrow">STEP 03</p>
-              <h2>プロンプトを生成</h2>
-              <p>右側のプレビューから全文をコピー、または日時付きのprompt.txtとして保存します。</p>
-            </article>
-            <article class="field-card intro-card accent-card">
-              <p class="eyebrow">AUTOMATIC / STYLE v0.2</p>
-              <h2>ツールが自動で補うもの</h2>
-              <p>中央サンプルを目標にした固定画風、瞳・線画・肌・髪の描画規則、品質指定、ネガティブ制約、衣装の装飾・シルエット・靴・アクセサリー。</p>
-            </article>
-          </div>
-        </section>
 
         <div id="dynamic-panels"></div>
 
@@ -81,14 +52,15 @@
             <article class="field-card output-guide-card">
               <p class="eyebrow">OUTPUT</p>
               <h2>ChatGPT投入用プロンプト</h2>
-              <p>右側の「プロンプトを生成」を押すと、最終文章がプレビュー欄へ表示されます。</p>
+              <p>生成ページの「プロンプトを生成」を押すと、最終文章がプレビュー欄へ表示されます。</p>
+              <p>生成後は「アートディレクションQA」を使い、画像の顔・身体・衣装・描画・構図を目視確認できます。</p>
               <p class="field-note">スマートフォンではプレビューがこの入力欄の下に表示されます。</p>
             </article>
           </div>
         </section>
       </main>
 
-      <aside class="preview-panel" aria-label="出力プレビュー">
+      <aside class="preview-panel" aria-label="出力プレビュー" hidden>
         <p class="eyebrow">LIVE PREVIEW</p>
         <h2>出力プレビュー</h2>
         <div id="validation-summary" class="status-banner warning">入力を完了してください</div>
@@ -107,11 +79,17 @@
         </div>
 
         <textarea id="prompt-output" rows="22" readonly placeholder="ここに最終プロンプトが表示されます。"></textarea>
+
+        <details id="art-direction-qa" class="qa-details" hidden>
+          <summary>画像生成後アートディレクションQA</summary>
+          <p class="qa-note">生成画像を目視確認する補助チェックです。チェック完了は画像の採用・公開を意味しません。</p>
+          <div id="art-direction-qa-list" class="qa-list"></div>
+        </details>
       </aside>
     </div>
 
     <footer class="app-footer">
-      <span>Character Master v0.1.0 / Scene Master v0.1.0 / Style v0.2</span>
+      <span>Character Master v0.1.0 / Scene Master v0.1.0 / Style v0.3</span>
       <span>localStorage: <code>idspf:v0.2:form-state</code></span>
     </footer>
   </div>

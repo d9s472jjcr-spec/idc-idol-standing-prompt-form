@@ -1,59 +1,40 @@
+import {
+  ART_DIRECTION_QA_GROUPS,
+  NEGATIVE_CONSTRAINTS,
+  QUALITY_CONSTRAINTS,
+  STYLE_LOCK,
+  STYLE_LOCK_VERSION,
+  assertArtDirectionCoverage,
+  buildSelectedArtDirection
+} from './art-direction-v0.3.js';
+
 const STORAGE_KEY = 'idspf:v0.2:form-state';
-const STYLE_LOCK_VERSION = 'idol-standing-style-v0.2-central-target';
-
-const STYLE_LOCK = [
-  '現代日本の高品質2Dアイドルゲーム公式立ち絵。高品質ソーシャルゲームのキャラクタープロフィール画面に載る、明るく華やかで可愛さの強い仕上がりにする。',
-  '完全な2Dアニメイラストとして描き、写真・半写実・3Dレンダーには寄せない。',
-  '線画は細く滑らかな色付き線画。純黒を極力使わず、髪・肌影・衣装の色に近い濃色を使う。人物外周は内部線よりわずかに太く、目と上まつ毛を顔内で最も高いコントラスト、鼻周辺を最も低いコントラストにする。',
-  '顔は現代アニメらしい洗練された記号化表現。選択された顔型と印象を保ちながら、輪郭は滑らか、頬は柔らかく、顎は小さく尖りすぎない。鼻は点・短線・淡い影で最小限、口は小さく明確なアニメ表現にする。',
-  '瞳は選択された形・大きさ・目尻・色を厳守する。虹彩外周を濃く、上部を暗く下部を明るくした縦グラデーション、明瞭な小さめの瞳孔、大きな主ハイライト1つ、複数の小ハイライト、虹彩下部の淡い反射光を持つ、多層で宝石のように透明感のある瞳にする。左右の瞳で光源とハイライト位置を一致させる。',
-  '上まぶたと束状の上まつ毛をやや強くし、下まぶたと下まつ毛は短い部分線で控えめにする。アイラインとまつ毛は純黒ではなく濃い赤茶・紫・髪色に近い色を使う。',
-  '肌は選択された肌色を保つ高明度で滑らかなアニメ肌。セル影を基礎とし、影色には灰色ではなくピンク・紫・赤茶を使う。顔中央は明るく、頬に淡い血色と柔らかなハイライトを入れる。毛穴・皺・写実的な皮膚凹凸・濡れた唇の艶は描かない。',
-  '髪は選択された髪色・髪型・前髪・長さ・髪質を厳守する。無数の細線ではなく大束・中束・細束に整理し、細い毛先と髪色に調和する帯状ハイライトを入れる。',
-  '彩色はセル塗り主体。必要箇所だけ柔らかなグラデーションと環境光を重ね、高明度・やや高彩度・柔らかな発色を保つ。濁った色、重い厚塗り、写実的な陰影にしない。',
-  '人物は7頭身前後の現代アニメ体型を基準に、選択された身長・体型・バスト・ヒップを自然な全身シルエットとして反映する。顔だけでなく髪・衣装・手・脚・靴まで同じ描画密度で仕上げる。',
-  '立ち絵としてキャラクターの形と衣装が明確に読めることを最優先し、選択された背景と照明の中でも顔と衣装の固有色を失わせない。'
-].join('\n');
-
-const QUALITY_CONSTRAINTS = [
-  '人物は1人だけ描く。',
-  '頭頂から靴底まで画面内に収める全身立ち絵。',
-  '選択された顔、目、肌、髪、体格、衣装、表情、ポーズ、背景、照明を最優先し、画風側の一般化で上書きしない。',
-  '顔、髪、衣装、手、脚、靴を全身で均一な解像度と完成度にする。',
-  '手指、腕、脚、足、靴を自然につなぎ、余分な指や手足を作らない。',
-  '衣装は身体へ自然に接続し、装飾や靴を浮かせたり融合させたりしない。',
-  '体型、バスト、ヒップは選択値に従って自然に反映し、意図しない誇張や縮小を行わない。'
-].join('\n');
-
-const NEGATIVE_CONSTRAINTS = [
-  '写真、実写、半写実、3Dレンダー、ゲーム内3Dモデル、人形風、プラスチック肌にしない。',
-  '写実的な鼻筋・鼻孔・唇・毛穴・皮膚ノイズを描かない。',
-  '太く均一な黒線、油絵風の厚塗り、水彩、スケッチ、低彩度で濁った配色にしない。',
-  '2〜5頭身のデフォルメ、頭身崩れ、顔だけ幼児化した不均衡な体型にしない。',
-  '過剰なレンズフレア、強いブルーム、顔を隠す光粒子、人物情報を潰す暗い影を使わない。',
-  '文字、ロゴ、透かし、署名、ランダムな疑似文字を入れない。',
-  '追加人物、顔や身体の切り取り、余分または欠けた手足、融合した指、変形した足や靴を避ける。',
-  'ぼやけた顔、濁った瞳、左右で異なる瞳の光源、溶けた髪、身体と融合した衣服を避ける。'
-].join('\n');
 
 const DRIVE_PARENT_FOLDER = 'IDC_Idol_Standing_Artifacts';
 const tabLabels = {
-  intro: '基本情報',
-  face_eye_skin: '顔・目・肌',
-  hair: '髪',
-  body: '体格',
-  outfit: '衣装',
+  appearance: '顔・目・肌・髪',
+  body_outfit: '体格・衣装',
   scene: 'シーン',
   generate: '生成'
 };
-const tabOrder = ['intro', 'face_eye_skin', 'hair', 'body', 'outfit', 'scene', 'generate'];
+const tabOrder = ['appearance', 'body_outfit', 'scene', 'generate'];
+const characterPageGroups = [
+  {
+    panelId: 'appearance',
+    sectionIds: ['face_eye_skin', 'hair']
+  },
+  {
+    panelId: 'body_outfit',
+    sectionIds: ['body', 'outfit']
+  }
+];
 
 let characterMaster;
 let sceneMaster;
 let state = loadState();
 let generatedPrompt = '';
 let generatedTimestamp = '';
-let activeTab = 'intro';
+let activeTab = 'appearance';
 
 init().catch((error) => {
   console.error(error);
@@ -66,13 +47,15 @@ async function init() {
     fetch('./data/master/scene-master.json').then(assertOk).then((response) => response.json())
   ]);
 
+  assertArtDirectionCoverage(characterMaster, sceneMaster);
   renderTabs();
   renderCharacterPanels();
   renderScenePanel();
+  renderArtDirectionQa();
   bindActions();
   applyUnderwearRules({ announce: false });
   syncUI();
-  switchTab('intro', false);
+  switchTab('appearance', false);
   setStatus(`画風 ${STYLE_LOCK_VERSION} を固定適用します。入力内容はブラウザ内へ自動保存されます。`);
 }
 
@@ -108,8 +91,8 @@ function renderTabs() {
 
 function renderCharacterPanels() {
   const host = document.querySelector('#dynamic-panels');
-  const sections = [...characterMaster.sections].sort((left, right) => left.order - right.order);
-  host.innerHTML = sections.map((section) => renderSectionPanel(section)).join('');
+  const sectionsById = new Map(characterMaster.sections.map((section) => [section.section_id, section]));
+  host.innerHTML = characterPageGroups.map((group) => renderCharacterPage(group, sectionsById)).join('');
 }
 
 function renderScenePanel() {
@@ -133,16 +116,24 @@ function renderScenePanel() {
   host.appendChild(panel);
 }
 
-function renderSectionPanel(section) {
+function renderCharacterPage(group, sectionsById) {
+  const sections = group.sectionIds.map((sectionId) => {
+    const section = sectionsById.get(sectionId);
+    if (!section) throw new Error(`Character Masterセクションが見つかりません: ${sectionId}`);
+    return section;
+  });
+
   return `
-    <section id="panel-${section.section_id}" class="panel" data-panel="${section.section_id}">
-      <div class="section-context">
-        <strong>${escapeHtml(section.label)}</strong>
-        <span>Character Master</span>
-      </div>
-      <div class="field-list">
-        ${[...section.items].sort((left, right) => left.order - right.order).map((item) => renderItem(item, 'character')).join('')}
-      </div>
+    <section id="panel-${group.panelId}" class="panel" data-panel="${group.panelId}">
+      ${sections.map((section) => `
+        <div class="section-context" data-character-section="${section.section_id}">
+          <strong>${escapeHtml(section.label)}</strong>
+          <span>Character Master</span>
+        </div>
+        <div class="field-list">
+          ${[...section.items].sort((left, right) => left.order - right.order).map((item) => renderItem(item, 'character')).join('')}
+        </div>
+      `).join('')}
     </section>
   `;
 }
@@ -188,6 +179,22 @@ function renderItem(item, domain) {
   `;
 }
 
+function renderArtDirectionQa() {
+  const host = document.querySelector('#art-direction-qa-list');
+  if (!host) return;
+  host.innerHTML = ART_DIRECTION_QA_GROUPS.map((group) => `
+    <fieldset class="qa-group">
+      <legend>${escapeHtml(group.label)}</legend>
+      ${group.items.map(([itemId, label]) => `
+        <label class="qa-item">
+          <input class="qa-check" type="checkbox" data-qa-item="${escapeHtml(group.group_id)}:${escapeHtml(itemId)}" />
+          <span>${escapeHtml(label)}</span>
+        </label>
+      `).join('')}
+    </fieldset>
+  `).join('');
+}
+
 function bindActions() {
   document.addEventListener('change', (event) => {
     const input = event.target.closest('.choice-input');
@@ -219,6 +226,17 @@ function invalidateGeneratedPrompt() {
   document.querySelector('#prompt-output').value = '';
   document.querySelector('#copy-button').disabled = true;
   document.querySelector('#download-button').disabled = true;
+  setArtDirectionQaVisible(false);
+}
+
+function setArtDirectionQaVisible(visible) {
+  const panel = document.querySelector('#art-direction-qa');
+  if (!panel) return;
+  panel.hidden = !visible;
+  panel.open = visible;
+  panel.querySelectorAll('.qa-check').forEach((input) => {
+    input.checked = false;
+  });
 }
 
 function applyUnderwearRules({ announce }) {
@@ -366,6 +384,7 @@ function generatePrompt() {
   document.querySelector('#prompt-output').value = generatedPrompt;
   document.querySelector('#copy-button').disabled = false;
   document.querySelector('#download-button').disabled = false;
+  setArtDirectionQaVisible(true);
   switchTab('generate', false);
   syncUI();
   setStatus(`最終プロンプトを生成しました。画風 ${STYLE_LOCK_VERSION} を適用済みです。`, 'success');
@@ -403,8 +422,19 @@ function compilePrompt(timestamp) {
     `アクセサリーは${template.accessories}`
   ].join('。');
 
-  const scene = ['expression', 'pose', 'background', 'lighting']
-    .map((id) => selected(id).output_ja).join('。');
+  const expression = selected('expression');
+  const pose = selected('pose');
+  const background = selected('background');
+  const lighting = selected('lighting');
+  const scene = [expression, pose, background, lighting]
+    .map((option) => option.output_ja).join('。');
+  const selectedArtDirection = buildSelectedArtDirection({
+    expression,
+    pose,
+    background,
+    lighting,
+    outfitCategory
+  });
   const fixed = sceneMaster.fixed_values.map((entry) => entry.output_ja).join('。');
   const underwear = state.outfit_category === 'underwear';
   const safetyBlock = underwear
@@ -434,6 +464,9 @@ ${outfit}。
 【SCENE】
 ${scene}。${safetyBlock}
 
+【SELECTED ART DIRECTION：${STYLE_LOCK_VERSION}】
+${selectedArtDirection}
+
 【QUALITY CONSTRAINTS】
 ${QUALITY_CONSTRAINTS}
 
@@ -453,9 +486,10 @@ function buildSaveInstructions(timestamp) {
 }
 
 function findPanelForItem(itemId) {
-  if (!itemId) return 'intro';
+  if (!itemId) return 'appearance';
   const section = characterMaster.sections.find((entry) => entry.items.some((item) => item.item_id === itemId));
-  return section?.section_id || (sceneMaster.items.some((item) => item.item_id === itemId) ? 'scene' : 'intro');
+  const page = characterPageGroups.find((group) => group.sectionIds.includes(section?.section_id));
+  return page?.panelId || (sceneMaster.items.some((item) => item.item_id === itemId) ? 'scene' : 'appearance');
 }
 
 async function copyPrompt() {
@@ -492,7 +526,7 @@ function resetForm() {
   invalidateGeneratedPrompt();
   setStatus('入力をリセットしました。', 'success');
   syncUI();
-  switchTab('intro');
+  switchTab('appearance');
 }
 
 function movePage(direction) {
@@ -502,7 +536,7 @@ function movePage(direction) {
 }
 
 function switchTab(tabId, shouldScroll = true) {
-  const resolved = tabOrder.includes(tabId) ? tabId : 'intro';
+  const resolved = tabOrder.includes(tabId) ? tabId : 'appearance';
   activeTab = resolved;
   document.querySelectorAll('.panel').forEach((panel) => {
     const active = panel.dataset.panel === resolved;
@@ -514,6 +548,10 @@ function switchTab(tabId, shouldScroll = true) {
     button.classList.toggle('active', active);
     button.setAttribute('aria-selected', String(active));
   });
+  const previewVisible = resolved === 'generate';
+  const preview = document.querySelector('.preview-panel');
+  if (preview) preview.hidden = !previewVisible;
+  document.querySelector('.content-grid')?.classList.toggle('preview-visible', previewVisible);
   updatePageControls();
   if (shouldScroll) document.querySelector('.toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
