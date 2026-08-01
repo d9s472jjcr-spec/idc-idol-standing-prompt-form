@@ -100,11 +100,11 @@
 - Pose, background, and lighting are forced to basic standing, white background, and bright studio light.
 - Provocative posing, emphasis on breasts or buttocks, transparency, undressing, clothing displacement, fetishistic or sexual staging are prohibited.
 
-## Art Direction v0.3 local candidate
+## Art Direction v0.3
 
-- State is `local candidate / 未採用 / 未公開`.
+- State is `adopted / published / representative image QA pending`.
 - Selected Character Master and Scene Master values remain authoritative.
-- The candidate keeps one subject, full-body framing, the existing 22 required inputs, and `idspf:v0.2:form-state`.
+- The adopted version keeps one subject, full-body framing, the existing 22 required inputs, and `idspf:v0.2:form-state`.
 - Universal drawing rules belong to STYLE LOCK.
 - Expression, pose, background, lighting, and outfit-specific rules belong to a deterministic `SELECTED ART DIRECTION` block.
 - Missing or unknown option mappings fail closed during initialization and regression validation.

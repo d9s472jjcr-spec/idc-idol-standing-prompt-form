@@ -4,7 +4,8 @@
 - 対象ブランチ: `agent/art-direction-v0.3-candidate`
 - ベース: `main` / `0377ef0f56b84ada01bf053ca92c55d4883017d4`
 - 候補識別子: `idol-standing-style-v0.3-art-direction`
-- 状態: `local candidate / 未採用 / 未公開`
+- 検証時点の状態: `local candidate / 未採用 / 未公開`
+- 現在の状態: `adopted / published / representative image QA pending`
 - 判定: **ローカル候補検証合格**
 
 ## 1. 変更境界
@@ -163,7 +164,7 @@ node tests/art-direction-v0.3.test.mjs
 
 検査後、viewport設定を解除し、一時HTTP配信を停止した。
 
-## 4. 未実施
+## 4. 検証時点で未実施
 
 - 実際の画像生成
 - 代表生成画像を使った視覚QA
@@ -174,8 +175,18 @@ node tests/art-direction-v0.3.test.mjs
 - GitHub Pages公開
 - `release_state`または採用状態の変更
 
-## 5. 次の判断
+## 5. 公開記録
+
+- 承認後、commit `f51f87b`を候補ブランチへpushした。
+- PR #2をReady化し、`main`へsquash mergeした。
+- merge commit: `5524f3db64bdd5bb74c620acfa2938ee16090ce8`
+- GitHub Pages run `30690954196`: success
+- 公開URL: `https://d9s472jjcr-spec.github.io/idc-idol-standing-prompt-form/`
+- 公開URLで4ページ構成、生成ページ限定Prompt UI、390px幅、コンソール警告・エラー0件を再確認した。
+- 代表画像の生成と視覚QAは引き続き未実施であり、公開成功を画像品質の合格根拠にはしない。
+
+## 6. 次の推奨作業
 
 ローカル候補実装とフォーム回帰は合格した。次の独立した作業単位は、代表Promptから画像を生成し、17項目のQAを用いて画風・解剖・衣装・構図を評価することである。
 
-画像生成QA、候補の採用、commit、push、PR、公開はそれぞれ明示承認なしに実施しない。
+代表Promptから画像を生成し、17項目のQAを用いて画風・解剖・衣装・構図を評価する。

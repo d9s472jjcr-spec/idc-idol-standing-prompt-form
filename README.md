@@ -12,7 +12,7 @@
 
 - `d9s472jjcr-spec/idc-prompt-form`への実行時依存はありません。
 - Master、コード、localStorage、公開先、保存領域を共有しません。
-- localStorageキーは `idspf:v0.1:form-state` です。
+- localStorageキーは `idspf:v0.2:form-state` です。
 - 既存ツールのUI操作感は参考にしていますが、本リポジトリ内で独立実装しています。
 
 ## 起動
@@ -39,10 +39,10 @@ python3 -m http.server 4173
 - Googleドライブ保存用`SAVE`ブロックの自動付与
 - 下着カテゴリの成人・非性的な安全制御
 
-## Art Direction v0.3 ローカル候補
+## Art Direction v0.3
 
-- 状態: `local candidate / 未採用 / 未公開`
-- 固定画風候補: `idol-standing-style-v0.3-art-direction`
+- 状態: `adopted / published / representative image QA pending`
+- 固定画風: `idol-standing-style-v0.3-art-direction`
 - 人物1人・全身立ち絵、必須22項目を維持
 - Character / Scene MasterとlocalStorageキーを変更しない
 - 表情10件、ポーズ29件、背景10件、照明4件、衣装8件へ決定的な選択肢連動ディレクションを定義
@@ -70,7 +70,7 @@ GitHub Pages用ワークフローを`.github/workflows/pages.yml`へ配置して
 
 公開には、リポジトリの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選択する必要があります。
 
-公開予定URL：
+公開URL：
 
 ```text
 https://d9s472jjcr-spec.github.io/idc-idol-standing-prompt-form/
@@ -98,4 +98,4 @@ node tests/art-direction-v0.3.test.mjs
 
 ## 現在地
 
-公開版はSTYLE LOCK v0.2です。ローカル候補ブランチではArt Direction v0.3の仕様、Prompt、QA UIを実装し、静的回帰と実ブラウザー検査に合格していますが、未採用・未公開です。次は代表Promptによる画像生成QAを独立して行い、その結果を確認してから候補の採用や公開可否を判断します。
+公開版はArt Direction v0.3です。PR #2をsquash mergeし、GitHub Pagesへ公開しました。静的回帰、ローカル実ブラウザー検査、公開URLの4ページ構成・生成ページ限定Prompt UI・390px幅検査に合格しています。次の推奨作業は、代表Promptによる画像生成QAです。
