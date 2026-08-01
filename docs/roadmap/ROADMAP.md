@@ -4,7 +4,7 @@
 
 1. Create an independent input form specialized for idol-game full-body standing illustrations.
 2. Generate one self-contained prompt that users can paste into ChatGPT for image generation.
-3. Save the actual prompt and generated image together in one Google Drive timestamp folder.
+3. Let users copy the actual prompt or download it as a timestamped local TXT file.
 
 ## MVP completion criteria
 
@@ -19,7 +19,7 @@
 - [x] Browser end-to-end test is completed.
 - [x] Prompt output is reviewed with representative character cases for v0.3.1.
 - [x] GitHub Pages or equivalent static hosting is enabled.
-- [ ] Google Drive save workflow is verified end to end.
+- [x] Google Drive save workflow is removed from the product scope.
 
 ## Art Direction v0.3
 

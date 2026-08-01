@@ -18,7 +18,6 @@ const outputDir = join(root, 'docs/testing/art-direction-v0.3.1');
 const cases = [
   {
     id: 'case-01',
-    timestamp: '20260801_190001',
     values: {
       face_impression: 'cute', face_shape: 'round', eye_shape: 'round', eye_size: 'large',
       eye_corner: 'drooping', iris_color: 'blue', skin_tone: 'fair', hair_color: 'white',
@@ -30,7 +29,6 @@ const cases = [
   },
   {
     id: 'case-02',
-    timestamp: '20260801_190002',
     values: {
       face_impression: 'beautiful', face_shape: 'oval', eye_shape: 'narrow', eye_size: 'small',
       eye_corner: 'upturned', iris_color: 'green', skin_tone: 'standard', hair_color: 'navy',
@@ -42,7 +40,6 @@ const cases = [
   },
   {
     id: 'case-03',
-    timestamp: '20260801_190003',
     values: {
       face_impression: 'mature', face_shape: 'oval', eye_shape: 'almond', eye_size: 'standard',
       eye_corner: 'standard', iris_color: 'brown', skin_tone: 'brown', hair_color: 'brown',
@@ -67,7 +64,7 @@ function option(values, itemId) {
   return selected;
 }
 
-function compilePrompt({ timestamp, values }) {
+function compilePrompt({ values }) {
   const selected = (itemId) => option(values, itemId);
   const face = ['face_impression', 'face_shape', 'eye_shape', 'eye_size', 'eye_corner', 'iris_color', 'skin_tone']
     .map((id) => selected(id).output_ja).join('。');
@@ -125,12 +122,7 @@ ${selectedArtDirection}
 ${QUALITY_CONSTRAINTS}
 
 【NEGATIVE CONSTRAINTS】
-${NEGATIVE_CONSTRAINTS}
-
-【SAVE】
-画像生成後、Googleドライブの「IDC_Idol_Standing_Artifacts」直下に「${timestamp}」フォルダを作成する。
-この依頼文全文を「${timestamp}_prompt.txt」、生成画像を「${timestamp}_image.png」として同じフォルダへ保存する。
-Googleドライブ連携を利用できない場合は、保存したと表現しない。`;
+${NEGATIVE_CONSTRAINTS}`;
 }
 
 mkdirSync(outputDir, { recursive: true });

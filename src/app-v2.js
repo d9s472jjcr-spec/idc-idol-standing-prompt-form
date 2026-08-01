@@ -10,7 +10,6 @@ import {
 
 const STORAGE_KEY = 'idspf:v0.2:form-state';
 
-const DRIVE_PARENT_FOLDER = 'IDC_Idol_Standing_Artifacts';
 const tabLabels = {
   appearance: '顔・目・肌・髪',
   body_outfit: '体格・衣装',
@@ -380,7 +379,7 @@ function generatePrompt() {
   }
 
   generatedTimestamp = formatTimestamp(new Date());
-  generatedPrompt = compilePrompt(generatedTimestamp);
+  generatedPrompt = compilePrompt();
   document.querySelector('#prompt-output').value = generatedPrompt;
   document.querySelector('#copy-button').disabled = false;
   document.querySelector('#download-button').disabled = false;
@@ -393,7 +392,7 @@ function generatePrompt() {
   }, 0);
 }
 
-function compilePrompt(timestamp) {
+function compilePrompt() {
   const selected = (itemId) => {
     const option = getSelectedOption(itemId);
     if (!option) throw new Error(`選択値が見つかりません: ${itemId}`);
@@ -471,18 +470,7 @@ ${selectedArtDirection}
 ${QUALITY_CONSTRAINTS}
 
 【NEGATIVE CONSTRAINTS】
-${NEGATIVE_CONSTRAINTS}
-
-【SAVE】
-${buildSaveInstructions(timestamp)}`;
-}
-
-function buildSaveInstructions(timestamp) {
-  return [
-    `画像生成後、Googleドライブの「${DRIVE_PARENT_FOLDER}」直下に「${timestamp}」フォルダを作成する。`,
-    `この依頼文全文を「${timestamp}_prompt.txt」、生成画像を「${timestamp}_image.png」として同じフォルダへ保存する。`,
-    'Googleドライブ連携を利用できない場合は、保存したと表現しない。'
-  ].join('\n');
+${NEGATIVE_CONSTRAINTS}`;
 }
 
 function findPanelForItem(itemId) {

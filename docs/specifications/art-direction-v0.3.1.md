@@ -208,9 +208,10 @@ QAは画像採用や公開を自動決定しない。利用者が生成画像を
 6. `SELECTED ART DIRECTION`
 7. `QUALITY CONSTRAINTS`
 8. `NEGATIVE CONSTRAINTS`
-9. `SAVE`
 
 `SELECTED ART DIRECTION`は各選択値に対して一度だけ出力し、選択された属性を再定義しない。
+
+Googleドライブなど外部ストレージへの保存指示は出力しない。実使用PromptはフォームのローカルTXTダウンロードで任意に保存する。
 
 ## 10. 版と互換性
 
@@ -238,5 +239,5 @@ QAは画像採用や公開を自動決定しない。利用者が生成画像を
 - 結果: 3ケースすべて初回生成でPASS
 - 対象: 大・小・標準の目、丸目・切れ長・アーモンド形、垂れ目・上がり目・標準、全開眼・真剣・ウインク、自然光・ステージ光・夕景光
 - 証跡: `docs/testing/art-direction-v0.3.1/representative_qa.md`
-- 保存物: 各ケースの実使用Prompt `case-01_prompt.txt`～`case-03_prompt.txt`と生成画像`case-01_image.png`～`case-03_image.png`
+- 保存物: 各ケースの現行形式Prompt fixture `case-01_prompt.txt`～`case-03_prompt.txt`と生成画像`case-01_image.png`～`case-03_image.png`
 - 判定: 眼全体、上まつ毛、鼻を含む20項目の生成後QAに合格。PR #4のsquash mergeとGitHub Pages公開を経て採用した。
