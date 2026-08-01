@@ -27,22 +27,7 @@ const NEGATIVE_CONSTRAINTS = [
   'ぼやけた顔、濁った瞳、溶けた髪、身体と融合した衣服を避ける。'
 ].join('\n');
 
-let characterMaster;
-let sceneMaster;
-let state = loadState();
-let generatedPrompt = '';
-let generatedTimestamp = '';
-
 const DRIVE_PARENT_FOLDER = 'IDC_Idol_Standing_Artifacts';
-
-function buildSaveInstructions(timestamp) {
-  return [
-    `画像生成後、Googleドライブの「${DRIVE_PARENT_FOLDER}」直下に「${timestamp}」フォルダを作成する。`,
-    `この依頼文全文を「${timestamp}_prompt.txt」、生成画像を「${timestamp}_image.png」として同じフォルダへ保存する。`,
-    'Googleドライブ連携を利用できない場合は、保存したと表現しない。'
-  ].join('\n');
-}
-
 const tabLabels = {
   intro: '基本情報',
   face_eye_skin: '顔・目・肌',
@@ -52,18 +37,24 @@ const tabLabels = {
   scene: 'シーン',
   generate: '生成'
 };
-
 const tabOrder = ['intro', 'face_eye_skin', 'hair', 'body', 'outfit', 'scene', 'generate'];
+
+let characterMaster;
+let sceneMaster;
+let state = loadState();
+let generatedPrompt = '';
+let generatedTimestamp = '';
+let activeTab = 'intro';
 
 init().catch((error) => {
   console.error(error);
-  setStatus('Masterの読み込みに失敗しました。HTTPサーバー経由で開いてください。', 'error');
+  setStatus('Masterの読み込みに失敗しました。ページを再読み込みしてください。', 'error');
 });
 
 async function init() {
   [characterMaster, sceneMaster] = await Promise.all([
-    fetch('./data/master/character-master.json').then(assertOk).then((r) => r.json()),
-    fetch('./data/master/scene-master.json').then(assertOk).then((r) => r.json())
+    fetch('./data/master/character-master.json').then(assertOk).then((response) => response.json()),
+    fetch('./data/master/scene-master.json').then(assertOk).then((response) => response.json())
   ]);
 
   renderTabs();
@@ -72,7 +63,8 @@ async function init() {
   bindActions();
   applyUnderwearRules({ announce: false });
   syncUI();
-  switchTab('intro');
+  switchTab('intro', false);
+  setStatus('入力内容はこのブラウザ内へ自動保存されます。');
 }
 
 function assertOk(response) {
@@ -96,7 +88,7 @@ function saveState() {
 function renderTabs() {
   const nav = document.querySelector('#tab-nav');
   nav.innerHTML = tabOrder.map((id) => (
-    `<button type="button" class="tab-button" data-tab="${id}">${tabLabels[id]}</button>`
+    `<button type="button" class="tab-button" data-tab="${id}" role="tab">${tabLabels[id]}</button>`
   )).join('');
 
   nav.addEventListener('click', (event) => {
@@ -107,7 +99,7 @@ function renderTabs() {
 
 function renderCharacterPanels() {
   const host = document.querySelector('#dynamic-panels');
-  const sections = [...characterMaster.sections].sort((a, b) => a.order - b.order);
+  const sections = [...characterMaster.sections].sort((left, right) => left.order - right.order);
   host.innerHTML = sections.map((section) => renderSectionPanel(section)).join('');
 }
 
@@ -119,14 +111,15 @@ function renderScenePanel() {
   panel.id = 'panel-scene';
   panel.innerHTML = `
     <div id="underwear-safety-banner" class="safety-banner">
-      下着カテゴリでは安全な衣装資料として生成するため、20歳以上の成人女性、基本立ち、白背景、スタジオ照明に固定し、表情をニュートラルまたは微笑みに制限します。
+      下着カテゴリでは、20歳以上の成人女性による非性的な衣装資料として生成します。基本立ち・白背景・スタジオ照明へ固定し、表情はニュートラルまたは微笑みに制限します。
     </div>
-    <div class="section-header">
-      <p class="eyebrow">SCENE</p>
-      <h2>シーン</h2>
-      <p class="subtitle">構図は「人物1人・全身立ち絵」で固定されています。</p>
+    <div class="section-context">
+      <strong>シーン</strong>
+      <span>構図は人物1人・全身立ち絵で固定</span>
     </div>
-    ${[...sceneMaster.items].sort((a, b) => a.order - b.order).map((item) => renderItem(item, 'scene')).join('')}
+    <div class="field-list">
+      ${[...sceneMaster.items].sort((left, right) => left.order - right.order).map((item) => renderItem(item, 'scene')).join('')}
+    </div>
   `;
   host.appendChild(panel);
 }
@@ -134,68 +127,95 @@ function renderScenePanel() {
 function renderSectionPanel(section) {
   return `
     <section id="panel-${section.section_id}" class="panel" data-panel="${section.section_id}">
-      <div class="section-header">
-        <p class="eyebrow">CHARACTER</p>
-        <h2>${escapeHtml(section.label)}</h2>
+      <div class="section-context">
+        <strong>${escapeHtml(section.label)}</strong>
+        <span>Character Master</span>
       </div>
-      ${[...section.items].sort((a, b) => a.order - b.order).map((item) => renderItem(item, 'character')).join('')}
+      <div class="field-list">
+        ${[...section.items].sort((left, right) => left.order - right.order).map((item) => renderItem(item, 'character')).join('')}
+      </div>
     </section>
   `;
 }
 
 function renderItem(item, domain) {
+  const options = item.options || [];
   return `
-    <article class="section-card" data-item-card="${item.item_id}">
-      <div class="field-label">
-        <span>${escapeHtml(item.label)}</span>
+    <article class="field-card" data-item-card="${item.item_id}">
+      <div class="field-heading">
+        <span class="field-label">${escapeHtml(item.label)}</span>
         ${item.required ? '<span class="required">必須</span>' : ''}
+        <code class="field-id">${escapeHtml(item.item_id)}</code>
       </div>
-      <div class="option-grid">
-        ${item.options.map((option) => `
-          <button
-            type="button"
-            class="option-button"
-            data-domain="${domain}"
-            data-item-id="${item.item_id}"
-            data-option-id="${option.option_id}"
-          >${escapeHtml(option.label)}</button>
-        `).join('')}
-      </div>
-      ${item.definition ? `<p class="field-hint">${escapeHtml(item.definition)}</p>` : ''}
+      <details class="choice-picker" data-picker-item="${item.item_id}">
+        <summary class="picker-summary">
+          <span class="choice-copy">
+            <strong class="choice-name" data-picker-label>選択してください</strong>
+            <small class="option-summary" data-picker-summary>${options.length}件から選択</small>
+          </span>
+        </summary>
+        <div class="choice-list">
+          ${options.map((option) => `
+            <label class="choice-option">
+              <input
+                class="choice-input"
+                type="radio"
+                name="${item.item_id}"
+                value="${option.option_id}"
+                data-domain="${domain}"
+                data-item-id="${item.item_id}"
+                data-option-id="${option.option_id}"
+              />
+              <span class="choice-copy">
+                <strong class="choice-name">${escapeHtml(option.label)}</strong>
+                <small class="option-summary">${escapeHtml(option.output_ja || option.label)}</small>
+              </span>
+            </label>
+          `).join('')}
+        </div>
+      </details>
+      ${item.definition ? `<p class="field-note">${escapeHtml(item.definition)}</p>` : ''}
     </article>
   `;
 }
 
 function bindActions() {
-  document.addEventListener('click', (event) => {
-    const optionButton = event.target.closest('.option-button');
-    if (!optionButton || optionButton.disabled) return;
-    selectOption(optionButton.dataset.itemId, optionButton.dataset.optionId);
+  document.addEventListener('change', (event) => {
+    const input = event.target.closest('.choice-input');
+    if (!input || input.disabled) return;
+    selectOption(input.dataset.itemId, input.dataset.optionId, input);
   });
 
   document.querySelector('#generate-button').addEventListener('click', generatePrompt);
+  document.querySelector('#dock-generate-button').addEventListener('click', generatePrompt);
   document.querySelector('#copy-button').addEventListener('click', copyPrompt);
   document.querySelector('#download-button').addEventListener('click', downloadPrompt);
   document.querySelector('#reset-button').addEventListener('click', resetForm);
+  document.querySelector('#previous-button').addEventListener('click', () => movePage(-1));
+  document.querySelector('#next-button').addEventListener('click', () => movePage(1));
 }
 
-function selectOption(itemId, optionId) {
+function selectOption(itemId, optionId, input) {
   state[itemId] = optionId;
+  input?.closest('details')?.removeAttribute('open');
   applyUnderwearRules({ announce: true });
   saveState();
+  invalidateGeneratedPrompt();
+  syncUI();
+}
+
+function invalidateGeneratedPrompt() {
   generatedPrompt = '';
   generatedTimestamp = '';
   document.querySelector('#prompt-output').value = '';
   document.querySelector('#copy-button').disabled = true;
   document.querySelector('#download-button').disabled = true;
-  syncUI();
 }
 
 function applyUnderwearRules({ announce }) {
   const underwear = state.outfit_category === 'underwear';
   const banner = document.querySelector('#underwear-safety-banner');
   if (banner) banner.classList.toggle('visible', underwear);
-
   if (!underwear) return;
 
   let changed = false;
@@ -220,23 +240,34 @@ function applyUnderwearRules({ announce }) {
   });
 
   if (changed) saveState();
-  if (announce && changed) {
-    setStatus('下着カテゴリの安全ルールを適用しました。', 'success');
-  }
+  if (announce && changed) setStatus('下着カテゴリの安全ルールを適用しました。', 'success');
 }
 
 function syncUI() {
   const underwear = state.outfit_category === 'underwear';
 
-  document.querySelectorAll('.option-button').forEach((button) => {
-    const { itemId, optionId } = button.dataset;
-    button.classList.toggle('selected', state[itemId] === optionId);
-    button.disabled = isOptionDisabled(itemId, optionId, underwear);
+  document.querySelectorAll('.choice-input').forEach((input) => {
+    const { itemId, optionId } = input.dataset;
+    input.checked = state[itemId] === optionId;
+    input.disabled = isOptionDisabled(itemId, optionId, underwear);
+  });
+
+  document.querySelectorAll('[data-picker-item]').forEach((picker) => {
+    const itemId = picker.dataset.pickerItem;
+    const item = buildItemIndex().get(itemId);
+    const option = item?.options.find((entry) => entry.option_id === state[itemId]);
+    const label = picker.querySelector('[data-picker-label]');
+    const summary = picker.querySelector('[data-picker-summary]');
+    if (label) label.textContent = option?.label || '選択してください';
+    if (summary) summary.textContent = option?.output_ja || `${item?.options.length || 0}件から選択`;
   });
 
   const banner = document.querySelector('#underwear-safety-banner');
   if (banner) banner.classList.toggle('visible', underwear);
   updateProgress();
+  updateSelectionSummary();
+  updatePageControls();
+  updateValidationSummary();
 }
 
 function isOptionDisabled(itemId, optionId, underwear) {
@@ -254,6 +285,15 @@ function allItems() {
   return [...characterItems, ...sceneMaster.items];
 }
 
+function buildItemIndex() {
+  return new Map(allItems().map((item) => [item.item_id, item]));
+}
+
+function getSelectedOption(itemId) {
+  const item = buildItemIndex().get(itemId);
+  return item?.options.find((entry) => entry.option_id === state[itemId]) || null;
+}
+
 function updateProgress() {
   const required = allItems().filter((item) => item.required);
   const completed = required.filter((item) => Boolean(state[item.item_id])).length;
@@ -263,20 +303,51 @@ function updateProgress() {
 }
 
 function validate() {
-  const missing = allItems()
-    .filter((item) => item.required && !state[item.item_id])
-    .map((item) => item.label);
-  return missing;
+  return allItems().filter((item) => item.required && !state[item.item_id]);
+}
+
+function updateValidationSummary() {
+  const node = document.querySelector('#validation-summary');
+  const missing = validate();
+  if (generatedPrompt) {
+    node.className = 'status-banner success';
+    node.textContent = 'プロンプト生成済み';
+  } else if (missing.length === 0) {
+    node.className = 'status-banner success';
+    node.textContent = '生成可能：未入力 0件';
+  } else {
+    node.className = 'status-banner warning';
+    node.textContent = `未入力 ${missing.length}件`;
+  }
+}
+
+function updateSelectionSummary() {
+  const host = document.querySelector('#selection-summary');
+  const groups = characterMaster.sections.map((section) => ({
+    label: section.label,
+    items: section.items
+  }));
+  groups.push({ label: 'シーン', items: sceneMaster.items });
+
+  const html = groups.map((group) => {
+    const chips = group.items.map((item) => {
+      const option = getSelectedOption(item.item_id);
+      return option ? `<span class="summary-chip">${escapeHtml(item.label)}：${escapeHtml(option.label)}</span>` : '';
+    }).filter(Boolean);
+    if (chips.length === 0) return '';
+    return `<div class="summary-group"><strong class="summary-group-title">${escapeHtml(group.label)}</strong><div class="summary-chips">${chips.join('')}</div></div>`;
+  }).filter(Boolean).join('');
+
+  host.innerHTML = html || '<p class="summary-empty">まだ選択されていません。</p>';
 }
 
 function generatePrompt() {
   applyUnderwearRules({ announce: false });
   syncUI();
-
   const missing = validate();
   if (missing.length) {
-    setStatus(`未入力: ${missing.join('、')}`, 'error');
-    switchTab(findPanelForItem(allItems().find((item) => item.label === missing[0])?.item_id));
+    setStatus(`未入力: ${missing.map((item) => item.label).join('、')}`, 'error');
+    switchTab(findPanelForItem(missing[0].item_id));
     return;
   }
 
@@ -285,14 +356,17 @@ function generatePrompt() {
   document.querySelector('#prompt-output').value = generatedPrompt;
   document.querySelector('#copy-button').disabled = false;
   document.querySelector('#download-button').disabled = false;
+  switchTab('generate', false);
+  syncUI();
   setStatus('最終プロンプトを生成しました。', 'success');
+  window.setTimeout(() => {
+    document.querySelector('.preview-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 0);
 }
 
 function compilePrompt(timestamp) {
-  const byId = buildItemIndex();
   const selected = (itemId) => {
-    const item = byId.get(itemId);
-    const option = item.options.find((entry) => entry.option_id === state[itemId]);
+    const option = getSelectedOption(itemId);
     if (!option) throw new Error(`選択値が見つかりません: ${itemId}`);
     return option;
   };
@@ -320,15 +394,20 @@ function compilePrompt(timestamp) {
   const scene = ['expression', 'pose', 'background', 'lighting']
     .map((id) => selected(id).output_ja).join('。');
   const fixed = sceneMaster.fixed_values.map((entry) => entry.output_ja).join('。');
-
   const underwear = state.outfit_category === 'underwear';
-  const safetyBlock = underwear ? `\n\n【下着カテゴリ安全条件】\n20歳以上の成人女性として描く。\n一般的で不透明な下着を着用した、非性的な衣装資料・キャラクター資料として描く。\n自然な直立姿勢、ニュートラルまたは自然な微笑み、白背景、明るいスタジオ照明。\n胸部や臀部を強調しない。未成年表現、挑発的な演出、透け、脱衣途中、衣服をずらす表現、フェティッシュまたは性的な演出を含めない。` : '';
+  const safetyBlock = underwear
+    ? `\n\n【下着カテゴリ安全条件】\n20歳以上の成人女性として描く。\n一般的で不透明な下着を着用した、非性的な衣装資料・キャラクター資料として描く。\n自然な直立姿勢、ニュートラルまたは自然な微笑み、白背景、明るいスタジオ照明。\n胸部や臀部を強調しない。未成年表現、挑発的な演出、透け、脱衣途中、衣服をずらす表現、フェティッシュまたは性的な演出を含めない。`
+    : '';
 
   return `次の条件に従って、画像を1枚生成してください。\n\n【REQUEST】\n${fixed}。\n\n【STYLE】\n${STYLE_LOCK}\n\n【CHARACTER：顔・目・肌】\n${face}。\n\n【CHARACTER：髪】\n${hair}。\n\n【CHARACTER：体格】\n${body}。\n\n【OUTFIT】\n${outfit}。\n\n【SCENE】\n${scene}。${safetyBlock}\n\n【QUALITY CONSTRAINTS】\n${QUALITY_CONSTRAINTS}\n\n【NEGATIVE CONSTRAINTS】\n${NEGATIVE_CONSTRAINTS}\n\n【SAVE】\n${buildSaveInstructions(timestamp)}`;
 }
 
-function buildItemIndex() {
-  return new Map(allItems().map((item) => [item.item_id, item]));
+function buildSaveInstructions(timestamp) {
+  return [
+    `画像生成後、Googleドライブの「${DRIVE_PARENT_FOLDER}」直下に「${timestamp}」フォルダを作成する。`,
+    `この依頼文全文を「${timestamp}_prompt.txt」、生成画像を「${timestamp}_image.png」として同じフォルダへ保存する。`,
+    'Googleドライブ連携を利用できない場合は、保存したと表現しない。'
+  ].join('\n');
 }
 
 function findPanelForItem(itemId) {
@@ -367,22 +446,43 @@ function downloadPrompt() {
 function resetForm() {
   if (!window.confirm('すべての入力を削除しますか？')) return;
   state = {};
-  generatedPrompt = '';
-  generatedTimestamp = '';
   localStorage.removeItem(STORAGE_KEY);
-  document.querySelector('#prompt-output').value = '';
-  document.querySelector('#copy-button').disabled = true;
-  document.querySelector('#download-button').disabled = true;
+  invalidateGeneratedPrompt();
   setStatus('入力をリセットしました。', 'success');
   syncUI();
   switchTab('intro');
 }
 
-function switchTab(tabId) {
+function movePage(direction) {
+  const currentIndex = tabOrder.indexOf(activeTab);
+  const nextIndex = Math.min(tabOrder.length - 1, Math.max(0, currentIndex + direction));
+  if (nextIndex !== currentIndex) switchTab(tabOrder[nextIndex]);
+}
+
+function switchTab(tabId, shouldScroll = true) {
   const resolved = tabOrder.includes(tabId) ? tabId : 'intro';
-  document.querySelectorAll('.panel').forEach((panel) => panel.classList.toggle('active', panel.dataset.panel === resolved));
-  document.querySelectorAll('.tab-button').forEach((button) => button.classList.toggle('active', button.dataset.tab === resolved));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  activeTab = resolved;
+  document.querySelectorAll('.panel').forEach((panel) => {
+    const active = panel.dataset.panel === resolved;
+    panel.classList.toggle('active', active);
+    panel.setAttribute('aria-hidden', String(!active));
+  });
+  document.querySelectorAll('.tab-button').forEach((button) => {
+    const active = button.dataset.tab === resolved;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-selected', String(active));
+  });
+  updatePageControls();
+  if (shouldScroll) document.querySelector('.toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updatePageControls() {
+  const index = tabOrder.indexOf(activeTab);
+  document.querySelector('#current-page-label').textContent = tabLabels[activeTab];
+  document.querySelector('#current-page-step').textContent = `${index + 1} / ${tabOrder.length}`;
+  document.querySelector('#previous-button').disabled = index <= 0;
+  document.querySelector('#next-button').disabled = index >= tabOrder.length - 1;
+  document.querySelector('#next-button').textContent = index === tabOrder.length - 2 ? '生成へ →' : '次へ →';
 }
 
 function setStatus(message, type = '') {
@@ -393,8 +493,8 @@ function setStatus(message, type = '') {
 }
 
 function formatTimestamp(date) {
-  const p = (value) => String(value).padStart(2, '0');
-  return `${date.getFullYear()}${p(date.getMonth() + 1)}${p(date.getDate())}_${p(date.getHours())}${p(date.getMinutes())}${p(date.getSeconds())}`;
+  const pad = (value) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}_${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
 }
 
 function escapeHtml(value) {
