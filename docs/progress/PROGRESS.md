@@ -62,8 +62,8 @@
 | Post-generation QA | Expanded from 20 to 27 items |
 | Local browser regression | PASS at desktop and 390px; 4 pages, 22 inputs, 8,624-character Prompt, 27 QA items, no Drive instruction |
 | Representative image-output QA | FAIL: 0 / 3 after three exact-Prompt attempts per case; qualitative rendering/color passed, numeric body ratios blocked publication |
-| Commit / push / PR / Pages | Draft PR evidence handoff pending; merge and Pages publication blocked |
+| Commit / push / PR / Pages | Draft PR #7 open; branch pushed; merge and Pages publication blocked |
 
 ## Next action
 
-Retain the v0.3.2 implementation and failed evidence as a Draft candidate handoff. Do not merge or publish this version. A follow-up candidate must improve exact-Prompt body-ratio compliance and repeat all three representative cases. v0.3.1 remains the active published version.
+Draft PR #7 retains the v0.3.2 implementation and failed evidence as a candidate handoff. Do not merge or publish this version. A follow-up candidate must improve exact-Prompt body-ratio compliance and repeat all three representative cases. v0.3.1 remains the active published version.
