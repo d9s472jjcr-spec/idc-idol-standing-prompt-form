@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="アイドルゲーム全身立ち絵用のChatGPT画像生成プロンプトを作成する独立フォーム" />
+  <title>IDC Idol Standing Prompt Form</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">IDC / Independent Tool</p>
+      <h1>アイドルゲーム立ち絵<br class="mobile-only" />プロンプトフォーム</h1>
+      <p class="subtitle">キャラクターとシーンを選び、ChatGPTへ貼り付ける文章を1つ生成します。</p>
+    </div>
+    <div class="progress-card" aria-live="polite">
+      <span>入力進捗</span>
+      <strong id="progress-text">0 / 0</strong>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <nav id="tab-nav" class="tab-nav" aria-label="入力カテゴリ"></nav>
+
+    <section id="panel-intro" class="panel active" data-panel="intro">
+      <div class="hero-card">
+        <h2>使い方</h2>
+        <ol>
+          <li>「顔・目・肌」から「シーン」まで順に選択します。</li>
+          <li>「生成」で最終プロンプトを作成します。</li>
+          <li>全文をChatGPTへ貼り付けて画像を生成します。</li>
+          <li>プロンプトと画像をGoogleドライブの同じ日時フォルダへ保存します。</li>
+        </ol>
+        <p class="note">画風、品質指定、ネガティブ制約、衣装の装飾・靴・アクセサリーはツールが自動で補います。</p>
+      </div>
+    </section>
+
+    <div id="dynamic-panels"></div>
+
+    <section id="panel-generate" class="panel" data-panel="generate">
+      <div class="generate-card">
+        <div>
+          <p class="eyebrow">OUTPUT</p>
+          <h2>ChatGPT投入用プロンプト</h2>
+          <p>未入力項目がある場合は生成できません。</p>
+        </div>
+        <div class="action-row">
+          <button id="generate-button" class="button primary" type="button">プロンプトを生成</button>
+          <button id="copy-button" class="button" type="button" disabled>コピー</button>
+          <button id="download-button" class="button" type="button" disabled>prompt.txt</button>
+          <button id="reset-button" class="button danger" type="button">入力をリセット</button>
+        </div>
+        <p id="status-message" class="status-message" aria-live="polite"></p>
+        <textarea id="prompt-output" rows="28" readonly placeholder="ここに最終プロンプトが表示されます。"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Character Master v0.1.0 / Scene Master v0.1.0</span>
+    <span>localStorage: <code>idspf:v0.1:form-state</code></span>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
