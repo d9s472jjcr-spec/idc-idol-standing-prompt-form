@@ -13,11 +13,7 @@ import {
 const root = new URL('../', import.meta.url);
 const characterMaster = JSON.parse(await readFile(new URL('data/master/character-master.json', root), 'utf8'));
 const sceneMaster = JSON.parse(await readFile(new URL('data/master/scene-master.json', root), 'utf8'));
-const appSource = await readFile(new URL('src/app-v2.js', root), 'utf8');
-const legacyAppSource = await readFile(new URL('src/app.js', root), 'utf8');
 const representativeGenerator = await readFile(new URL('scripts/generate-v0.3.1-representative-prompts.mjs', root), 'utf8');
-const indexSource = await readFile(new URL('index.html', root), 'utf8');
-const stylesSource = await readFile(new URL('styles.css', root), 'utf8');
 const specification = await readFile(new URL('docs/specifications/art-direction-v0.3.1.md', root), 'utf8');
 const representativeQa = await readFile(new URL('docs/testing/art-direction-v0.3.1/representative_qa.md', root), 'utf8');
 
@@ -90,37 +86,9 @@ for (const itemId of ['face_expression:eye-geometry', 'face_expression:upper-las
   assert.ok(qaItems.includes(itemId), `v0.3.1 QA不足: ${itemId}`);
 }
 
-assert.equal((appSource.match(/【SELECTED ART DIRECTION：\$\{STYLE_LOCK_VERSION\}】/g) || []).length, 1);
-assert.ok(appSource.includes("const STORAGE_KEY = 'idspf:v0.2:form-state'"));
-assert.ok(appSource.includes('【下着カテゴリ安全条件】'));
-assert.ok(appSource.includes('setArtDirectionQaVisible(true)'));
-assert.ok(appSource.includes('setArtDirectionQaVisible(false)'));
-assert.ok(appSource.includes("const tabOrder = ['appearance', 'body_outfit', 'scene', 'generate']"));
-assert.ok(appSource.includes("sectionIds: ['face_eye_skin', 'hair']"));
-assert.ok(appSource.includes("sectionIds: ['body', 'outfit']"));
-assert.ok(appSource.includes("const previewVisible = resolved === 'generate'"));
-assert.ok(appSource.includes("classList.toggle('preview-visible', previewVisible)"));
-assert.ok(!appSource.includes("intro: '基本情報'"));
-for (const [sourceName, source] of [
-  ['app-v2', appSource],
-  ['legacy app', legacyAppSource],
-  ['representative generator', representativeGenerator]
-]) {
-  assert.ok(!source.includes('【SAVE】'), `${sourceName}: SAVEブロックが残っている`);
-  assert.ok(!source.includes('Googleドライブ'), `${sourceName}: Googleドライブ指示が残っている`);
-  assert.ok(!source.includes('IDC_Idol_Standing_Artifacts'), `${sourceName}: Driveフォルダ名が残っている`);
+for (const forbiddenText of ['【SAVE】', 'Googleドライブ', 'IDC_Idol_Standing_Artifacts']) {
+  assert.ok(!representativeGenerator.includes(forbiddenText), `representative generator: ${forbiddenText}が残っている`);
 }
-
-assert.ok(indexSource.includes('v0.3.1-art-direction'));
-assert.ok(indexSource.includes('Style v0.3.1'));
-assert.ok(indexSource.includes('id="art-direction-qa"'));
-assert.ok(indexSource.includes('チェック完了は画像の採用・公開を意味しません'));
-assert.ok(indexSource.includes('<span id="current-page-step">1 / 4</span>'));
-assert.ok(indexSource.includes('<aside class="preview-panel" aria-label="出力プレビュー" hidden>'));
-assert.ok(!indexSource.includes('id="panel-intro"'));
-assert.ok(!indexSource.includes('>基本情報<'));
-assert.ok(stylesSource.includes('.content-grid.preview-visible'));
-assert.ok(stylesSource.includes('.preview-panel[hidden] { display: none; }'));
 
 assert.ok(specification.includes('adopted / published / representative image QA passed'));
 assert.ok(specification.includes('髪、手足、衣装を画面外へ切る構図'));
@@ -140,7 +108,7 @@ for (const caseId of ['case-01', 'case-02', 'case-03']) {
 }
 assert.ok(representativeQa.includes('PASS (3 / 3 cases, first generation)'));
 
-console.log('Art Direction v0.3.1 regression: 4 pages, generation-only Prompt UI, 61 mapped options, 20 QA checks, and compatibility boundaries passed.');
+console.log('Art Direction v0.3.1 historical regression: 61 mapped options, 20 QA checks, representative evidence, and immutable prompt rules passed.');
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

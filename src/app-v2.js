@@ -6,7 +6,7 @@ import {
   STYLE_LOCK_VERSION,
   assertArtDirectionCoverage,
   buildSelectedArtDirection
-} from './art-direction-v0.3.1.js';
+} from './art-direction-v0.3.2.js';
 
 const STORAGE_KEY = 'idspf:v0.2:form-state';
 

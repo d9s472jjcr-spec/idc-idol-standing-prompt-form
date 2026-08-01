@@ -61,6 +61,18 @@ python3 -m http.server 4173
 - 仕様: `docs/specifications/art-direction-v0.3.1.md`
 - 画像QA: `docs/testing/art-direction-v0.3.1/representative_qa.md`
 
+## Art Direction v0.3.2
+
+- 状態: `candidate / representative image QA failed / publication blocked`
+- 固定画風: `idol-standing-style-v0.3.2-art-direction`
+- v0.3.1の顔、眼、上まつ毛、鼻の補正と、22入力・61選択肢対応を維持
+- 5.7〜6.2Hを基準とするコンパクトな身体比率、S字姿勢、衣装による脚長錯視を追加
+- ハイキーな2〜3色系統、色相を残す暗部、差し色5〜15%、主影40%以下の彩色原則を追加
+- 生成後QAを20項目から27項目へ拡張
+- 仕様: `docs/specifications/art-direction-v0.3.2.md`
+- 代表画像QA: 3ケースとも定性描画・彩色は合格したが、比率測定で不合格。各ケース3回のexact Prompt生成後に公開停止
+- 失敗証跡: `docs/testing/art-direction-v0.3.2/representative_qa.md`
+
 ## 保存運用
 
 Googleドライブへの保存指示は生成プロンプトへ含めません。必要な場合は、生成ページの`prompt.txt`ボタンから実使用プロンプトをローカルへダウンロードできます。生成画像の保存は画像生成側の通常のダウンロード操作に委ねます。
@@ -92,14 +104,17 @@ https://d9s472jjcr-spec.github.io/idc-idol-standing-prompt-form/
 - v0.3レポート: `docs/testing/art_direction_v0.3_local_candidate_report_2026-08-01.md`
 - Art Direction v0.3.1回帰検査: 61選択肢対応、20 QA項目、4ページ構成、生成ページ限定Prompt UIに合格
 - Art Direction v0.3.1代表画像QA: 3 / 3ケースが初回生成で合格
+- Art Direction v0.3.2候補: 静的回帰とUI回帰は合格。代表画像QAは0 / 3で公開停止
 
 Node.jsが利用できる環境では、次のコマンドで回帰検査を実行します。
 
 ```bash
 node tests/art-direction-v0.3.test.mjs
 node tests/art-direction-v0.3.1.test.mjs
+node tests/art-direction-v0.3.2.test.mjs
+node tests/art-direction-v0.3.2-evidence.test.mjs
 ```
 
 ## 現在地
 
-公開版はArt Direction v0.3.1です。PR #4をsquash mergeし、GitHub Pagesへ公開しました。静的回帰、ローカル実ブラウザー検査、代表3ケースの画像QA、公開URLの4ページ構成・生成ページ限定Prompt UI・版表示に合格しています。
+公開版はArt Direction v0.3.1です。v0.3.2は身体比率と彩色設計を追加した候補版ですが、代表3ケースが比率QAを通過しなかったため公開を停止しています。失敗証跡を保持し、合格する改訂版が用意されるまでは公開版として扱いません。
