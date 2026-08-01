@@ -49,5 +49,5 @@
 - [x] Pass local browser regression at desktop and 390px.
 - [x] Generate and retain three representative prompt/image pairs.
 - [x] Pass all representative images against the 20-item checklist.
-- [ ] Merge the implementation and verify GitHub Pages.
-- [ ] Record v0.3.1 as adopted and published after live verification.
+- [x] Merge the implementation and verify GitHub Pages.
+- [x] Record v0.3.1 as adopted and published after live verification.

@@ -1,7 +1,7 @@
 # Progress
 
 - Updated: 2026-08-01
-- Current phase: Art Direction v0.3.1 candidate passed representative image-output QA; publication pending
+- Current phase: Art Direction v0.3.1 adopted and published; representative image-output QA passed
 
 | Work item | Status |
 |---|---|
@@ -37,7 +37,7 @@
 
 ## Next action
 
-Publish Art Direction v0.3.1 through review, merge, and GitHub Pages; then record the verified live state.
+Use v0.3.1 as the active published version. Future prompt tuning must use a new immutable version and retain the v0.3/v0.3.1 historical regressions.
 
 ## Art Direction v0.3.1
 
@@ -52,4 +52,4 @@ Publish Art Direction v0.3.1 through review, merge, and GitHub Pages; then recor
 | Four-page UI and generation-only Prompt area | Passed locally at desktop and 390px |
 | Representative image-output QA | 3 / 3 passed on first generation |
 | Stored evidence | 3 exact prompts, 3 generated PNGs, one QA report |
-| Commit / push / PR / Pages | Pending |
+| Commit / push / PR / Pages | Complete: PR #4 squash-merged; Pages run 30694169816 passed |

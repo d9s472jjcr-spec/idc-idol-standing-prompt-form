@@ -53,7 +53,7 @@ python3 -m http.server 4173
 
 ## Art Direction v0.3.1
 
-- 状態: `candidate / representative image QA passed / publication pending`
+- 状態: `adopted / published / representative image QA passed`
 - 固定画風: `idol-standing-style-v0.3.1-art-direction`
 - v0.3の22入力・61選択肢対応・全身立ち絵境界を維持
 - 眼裂・白目・上下瞼・虹彩の接続、上瞼と一体化した上まつ毛、光源に従う鼻表現を修正
@@ -112,4 +112,4 @@ node tests/art-direction-v0.3.1.test.mjs
 
 ## 現在地
 
-公開版はArt Direction v0.3です。v0.3.1は実装、静的回帰、ローカル実ブラウザー検査、代表3ケースの画像QAまで合格し、公開待ちです。
+公開版はArt Direction v0.3.1です。PR #4をsquash mergeし、GitHub Pagesへ公開しました。静的回帰、ローカル実ブラウザー検査、代表3ケースの画像QA、公開URLの4ページ構成・生成ページ限定Prompt UI・版表示に合格しています。

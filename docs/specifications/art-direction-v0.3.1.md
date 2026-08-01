@@ -1,6 +1,6 @@
 # ART DIRECTION v0.3.1: Face Rendering Correction
 
-- 状態: `candidate / representative image QA passed / publication pending`
+- 状態: `adopted / published / representative image QA passed`
 - 識別子: `idol-standing-style-v0.3.1-art-direction`
 - 基礎版: `idol-standing-style-v0.3-art-direction`
 - 対象: アイドルゲーム用・人物1人・全身立ち絵
@@ -239,4 +239,4 @@ QAは画像採用や公開を自動決定しない。利用者が生成画像を
 - 対象: 大・小・標準の目、丸目・切れ長・アーモンド形、垂れ目・上がり目・標準、全開眼・真剣・ウインク、自然光・ステージ光・夕景光
 - 証跡: `docs/testing/art-direction-v0.3.1/representative_qa.md`
 - 保存物: 各ケースの実使用Prompt `case-01_prompt.txt`～`case-03_prompt.txt`と生成画像`case-01_image.png`～`case-03_image.png`
-- 判定: 眼全体、上まつ毛、鼻を含む20項目の生成後QAに合格。公開後の採用記録更新を残して完了とする。
+- 判定: 眼全体、上まつ毛、鼻を含む20項目の生成後QAに合格。PR #4のsquash mergeとGitHub Pages公開を経て採用した。
