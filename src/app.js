@@ -27,7 +27,6 @@ const NEGATIVE_CONSTRAINTS = [
   'ぼやけた顔、濁った瞳、溶けた髪、身体と融合した衣服を避ける。'
 ].join('\n');
 
-const DRIVE_PARENT_FOLDER = 'IDC_Idol_Standing_Artifacts';
 const tabLabels = {
   intro: '基本情報',
   face_eye_skin: '顔・目・肌',
@@ -352,7 +351,7 @@ function generatePrompt() {
   }
 
   generatedTimestamp = formatTimestamp(new Date());
-  generatedPrompt = compilePrompt(generatedTimestamp);
+  generatedPrompt = compilePrompt();
   document.querySelector('#prompt-output').value = generatedPrompt;
   document.querySelector('#copy-button').disabled = false;
   document.querySelector('#download-button').disabled = false;
@@ -364,7 +363,7 @@ function generatePrompt() {
   }, 0);
 }
 
-function compilePrompt(timestamp) {
+function compilePrompt() {
   const selected = (itemId) => {
     const option = getSelectedOption(itemId);
     if (!option) throw new Error(`選択値が見つかりません: ${itemId}`);
@@ -399,15 +398,7 @@ function compilePrompt(timestamp) {
     ? `\n\n【下着カテゴリ安全条件】\n20歳以上の成人女性として描く。\n一般的で不透明な下着を着用した、非性的な衣装資料・キャラクター資料として描く。\n自然な直立姿勢、ニュートラルまたは自然な微笑み、白背景、明るいスタジオ照明。\n胸部や臀部を強調しない。未成年表現、挑発的な演出、透け、脱衣途中、衣服をずらす表現、フェティッシュまたは性的な演出を含めない。`
     : '';
 
-  return `次の条件に従って、画像を1枚生成してください。\n\n【REQUEST】\n${fixed}。\n\n【STYLE】\n${STYLE_LOCK}\n\n【CHARACTER：顔・目・肌】\n${face}。\n\n【CHARACTER：髪】\n${hair}。\n\n【CHARACTER：体格】\n${body}。\n\n【OUTFIT】\n${outfit}。\n\n【SCENE】\n${scene}。${safetyBlock}\n\n【QUALITY CONSTRAINTS】\n${QUALITY_CONSTRAINTS}\n\n【NEGATIVE CONSTRAINTS】\n${NEGATIVE_CONSTRAINTS}\n\n【SAVE】\n${buildSaveInstructions(timestamp)}`;
-}
-
-function buildSaveInstructions(timestamp) {
-  return [
-    `画像生成後、Googleドライブの「${DRIVE_PARENT_FOLDER}」直下に「${timestamp}」フォルダを作成する。`,
-    `この依頼文全文を「${timestamp}_prompt.txt」、生成画像を「${timestamp}_image.png」として同じフォルダへ保存する。`,
-    'Googleドライブ連携を利用できない場合は、保存したと表現しない。'
-  ].join('\n');
+  return `次の条件に従って、画像を1枚生成してください。\n\n【REQUEST】\n${fixed}。\n\n【STYLE】\n${STYLE_LOCK}\n\n【CHARACTER：顔・目・肌】\n${face}。\n\n【CHARACTER：髪】\n${hair}。\n\n【CHARACTER：体格】\n${body}。\n\n【OUTFIT】\n${outfit}。\n\n【SCENE】\n${scene}。${safetyBlock}\n\n【QUALITY CONSTRAINTS】\n${QUALITY_CONSTRAINTS}\n\n【NEGATIVE CONSTRAINTS】\n${NEGATIVE_CONSTRAINTS}`;
 }
 
 function findPanelForItem(itemId) {

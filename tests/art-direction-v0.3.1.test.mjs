@@ -14,6 +14,8 @@ const root = new URL('../', import.meta.url);
 const characterMaster = JSON.parse(await readFile(new URL('data/master/character-master.json', root), 'utf8'));
 const sceneMaster = JSON.parse(await readFile(new URL('data/master/scene-master.json', root), 'utf8'));
 const appSource = await readFile(new URL('src/app-v2.js', root), 'utf8');
+const legacyAppSource = await readFile(new URL('src/app.js', root), 'utf8');
+const representativeGenerator = await readFile(new URL('scripts/generate-v0.3.1-representative-prompts.mjs', root), 'utf8');
 const indexSource = await readFile(new URL('index.html', root), 'utf8');
 const stylesSource = await readFile(new URL('styles.css', root), 'utf8');
 const specification = await readFile(new URL('docs/specifications/art-direction-v0.3.1.md', root), 'utf8');
@@ -99,6 +101,15 @@ assert.ok(appSource.includes("sectionIds: ['body', 'outfit']"));
 assert.ok(appSource.includes("const previewVisible = resolved === 'generate'"));
 assert.ok(appSource.includes("classList.toggle('preview-visible', previewVisible)"));
 assert.ok(!appSource.includes("intro: '基本情報'"));
+for (const [sourceName, source] of [
+  ['app-v2', appSource],
+  ['legacy app', legacyAppSource],
+  ['representative generator', representativeGenerator]
+]) {
+  assert.ok(!source.includes('【SAVE】'), `${sourceName}: SAVEブロックが残っている`);
+  assert.ok(!source.includes('Googleドライブ'), `${sourceName}: Googleドライブ指示が残っている`);
+  assert.ok(!source.includes('IDC_Idol_Standing_Artifacts'), `${sourceName}: Driveフォルダ名が残っている`);
+}
 
 assert.ok(indexSource.includes('v0.3.1-art-direction'));
 assert.ok(indexSource.includes('Style v0.3.1'));
@@ -120,7 +131,9 @@ for (const caseId of ['case-01', 'case-02', 'case-03']) {
   const image = await readFile(new URL(`docs/testing/art-direction-v0.3.1/${caseId}_image.png`, root));
   assert.ok(prompt.includes(`【STYLE LOCK：${STYLE_LOCK_VERSION}】`), `${caseId}: STYLE LOCK不足`);
   assert.ok(prompt.includes(`【SELECTED ART DIRECTION：${STYLE_LOCK_VERSION}】`), `${caseId}: SELECTED ART DIRECTION不足`);
-  assert.ok(prompt.includes('【SAVE】'), `${caseId}: SAVE不足`);
+  assert.ok(!prompt.includes('【SAVE】'), `${caseId}: SAVEブロックが残っている`);
+  assert.ok(!prompt.includes('Googleドライブ'), `${caseId}: Googleドライブ指示が残っている`);
+  assert.ok(!prompt.includes('IDC_Idol_Standing_Artifacts'), `${caseId}: Driveフォルダ名が残っている`);
   assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${caseId}: PNG署名不正`);
   assert.ok(image.byteLength > 1_000_000, `${caseId}: 代表画像が小さすぎる`);
   assert.ok(representativeQa.includes(`| ${caseId.slice(-2)} |`), `${caseId}: QA記録不足`);

@@ -18,7 +18,7 @@
 | Browser E2E test | Complete |
 | Prompt image-output QA | Complete for v0.3.1 representative set: 3 / 3 passed |
 | Static hosting | Complete; GitHub Pages published |
-| Google Drive operational test | Pending |
+| Google Drive integration | Removed from product scope |
 
 ## Art Direction v0.3
 

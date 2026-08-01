@@ -7,7 +7,8 @@
 - Output is one complete ChatGPT request text.
 - No image-generation API in MVP.
 - No cloud database, ZIP, manifest, hash, or bundle re-import in MVP.
-- Generated prompt and image are stored in one Google Drive timestamp folder.
+- Generated prompts can be copied or downloaded locally as timestamped TXT files.
+- Google Drive saving is not part of the product; generated prompts do not contain a `SAVE` block or external-storage instructions.
 
 ## Input structure
 
@@ -121,3 +122,9 @@
 - Nose depiction follows the selected light: a small rounded-triangle or leaf-shaped light mark plus restrained warm modeling, or a compact warm dot/short line under flat light.
 - Three fixed representative cases and their exact prompts are versioned in the repository.
 - Publication requires all three images to pass the 20-item manual QA; all three passed on the first generation.
+
+## Storage boundary
+
+- The form retains browser-local input persistence and timestamped local Prompt TXT download.
+- It does not request Google Drive folder creation, Prompt upload, or image upload.
+- Historical test reports and v0.3 specifications may still describe the former `SAVE` block as past behavior; they are not current product instructions. v0.3.1 representative Prompt fixtures are normalized to the current storage-free format.

@@ -4,8 +4,8 @@
 - Date: 2026-08-01
 - Result: **PASS (3 / 3 cases, first generation)**
 - Scope: eye geometry, upper eyelashes, nose rendering, and the complete 20-item post-generation checklist
-- Storage: each exact generated prompt and its generated PNG are stored together in this directory
-- Google Drive: not evaluated in this QA
+- Storage: each representative Prompt fixture and its generated PNG are stored together in this directory
+- Storage note: the Prompt fixtures were normalized after the storage-policy change by removing only the former `SAVE` block; all image-generation instructions used for QA remain unchanged
 
 ## Representative cases
 
