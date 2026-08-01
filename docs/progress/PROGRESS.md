@@ -1,7 +1,7 @@
 # Progress
 
 - Updated: 2026-08-01
-- Current phase: Art Direction v0.3.1 adopted and published; representative image-output QA passed
+- Current phase: Art Direction v0.3.2 candidate evidence handoff; publication blocked by representative body-ratio QA
 
 | Work item | Status |
 |---|---|
@@ -35,15 +35,11 @@
 | Representative image-output QA | Pending |
 | Commit / push / PR / Pages | Complete: PR #2 squash-merged; Pages run 30690954196 passed |
 
-## Next action
-
-Use v0.3.1 as the active published version. Future prompt tuning must use a new immutable version and retain the v0.3/v0.3.1 historical regressions.
-
 ## Art Direction v0.3.1
 
 | Work item | Status |
 |---|---|
-| Immutable version and specification | Candidate implemented; v0.3 retained |
+| Immutable version and specification | Adopted and published; v0.3 retained |
 | Eye geometry correction | Implemented |
 | Upper-eyelash correction | Implemented |
 | Nose-rendering correction | Implemented |
@@ -53,3 +49,21 @@ Use v0.3.1 as the active published version. Future prompt tuning must use a new 
 | Representative image-output QA | 3 / 3 passed on first generation |
 | Stored evidence | 3 exact prompts, 3 generated PNGs, one QA report |
 | Commit / push / PR / Pages | Complete: PR #4 squash-merged; Pages run 30694169816 passed |
+
+## Art Direction v0.3.2
+
+| Work item | Status |
+|---|---|
+| Immutable version and specification | Candidate implemented; v0.3/v0.3.1 retained |
+| Compact body-proportion rules | Implemented with 5.7〜6.2H base and full numeric QA table |
+| Posture and outfit proportion rules | Implemented with support-leg S-curve and category-conditional illusion rules |
+| High-key color and material rules | Implemented with 2〜3 color families, chromatic darks, accent and shadow limits |
+| Selection-linked direction mappings | 61 existing mappings retained; 8 outfit and 4 lighting supplements added |
+| Post-generation QA | Expanded from 20 to 27 items |
+| Local browser regression | PASS at desktop and 390px; 4 pages, 22 inputs, 8,624-character Prompt, 27 QA items, no Drive instruction |
+| Representative image-output QA | FAIL: 0 / 3 after three exact-Prompt attempts per case; qualitative rendering/color passed, numeric body ratios blocked publication |
+| Commit / push / PR / Pages | Draft PR evidence handoff pending; merge and Pages publication blocked |
+
+## Next action
+
+Retain the v0.3.2 implementation and failed evidence as a Draft candidate handoff. Do not merge or publish this version. A follow-up candidate must improve exact-Prompt body-ratio compliance and repeat all three representative cases. v0.3.1 remains the active published version.

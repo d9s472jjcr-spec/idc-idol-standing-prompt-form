@@ -51,3 +51,16 @@
 - [x] Pass all representative images against the 20-item checklist.
 - [x] Merge the implementation and verify GitHub Pages.
 - [x] Record v0.3.1 as adopted and published after live verification.
+
+## Art Direction v0.3.2
+
+- [x] Add an immutable v0.3.2 while retaining v0.3 and v0.3.1.
+- [x] Add the compact body-proportion, S-curve posture, and outfit-illusion rules.
+- [x] Add the high-key palette, value hierarchy, material, and lighting rules.
+- [x] Preserve the 22-input and 61-option compatibility boundary.
+- [x] Expand post-generation QA from 20 to 27 checks.
+- [x] Pass local browser regression at desktop and 390px.
+- [x] Generate and retain three representative prompt/image pairs with exact Prompt provenance.
+- [ ] Pass all representative images against the 27-item checklist. Blocked at 0 / 3 after three attempts per case.
+- [ ] Merge the implementation and verify GitHub Pages.
+- [ ] Record v0.3.2 as adopted and published only after live verification.

@@ -123,8 +123,24 @@
 - Three fixed representative cases and their exact prompts are versioned in the repository.
 - Publication requires all three images to pass the 20-item manual QA; all three passed on the first generation.
 
+## Art Direction v0.3.2
+
+- State is `candidate / representative image QA failed / publication blocked`.
+- v0.3.2 is an immutable additive version; v0.3 and v0.3.1 remain unchanged historical regressions.
+- The selected height, body type, bust, hips, skin tone, hair color, iris color, outfit, background, and lighting remain authoritative; common style rules must not normalize all characters into one body or palette.
+- The base body uses a compact 5.7〜6.2H range. The full numeric proportion table belongs to the specification and post-generation QA, while generated Prompts include only the five major body indicators.
+- A support-leg pelvic shift, counterbalanced torso and head, relaxed knee or ankle, and a loose S-curve define the shared standing posture.
+- Outfit proportion adjustments are deterministic by the existing eight categories and may not introduce unselected layers, materials, or accessories.
+- High-key color design uses two to three principal color families, chromatic darks, limited high-saturation accents, and large readable shadow shapes. Selected saturated base colors remain authoritative and are not mechanically desaturated to meet an area ratio.
+- The existing 20 manual checks remain, with four body-measurement checks and three color-design checks added for a total of 27.
+- Publication requires three fixed representative cases to pass all 27 checks, including image-derived body measurements and color hierarchy review.
+- The final source and exact Prompt fixtures were each sampled three times per representative case without suffixes, references, edits, crops, or resizes. All retained diagnostics passed the 23 qualitative rendering/color checks, but every case failed at least one numeric body-proportion group; publication is therefore blocked.
+- Failed image evidence is retained to prevent a later Draft, PR, or Pages deployment from being mislabeled as adopted or published.
+- Prompt and image evidence stays in the repository. Google Drive folder creation or upload instructions are not part of the workflow.
+
 ## Storage boundary
 
 - The form retains browser-local input persistence and timestamped local Prompt TXT download.
 - It does not request Google Drive folder creation, Prompt upload, or image upload.
 - Historical test reports and v0.3 specifications may still describe the former `SAVE` block as past behavior; they are not current product instructions. v0.3.1 representative Prompt fixtures are normalized to the current storage-free format.
+- v0.3.2 representative Prompt fixtures likewise contain no `SAVE` block, Google Drive folder, or upload instruction.
