@@ -103,7 +103,7 @@ assert.ok(!indexSource.includes('>基本情報<'));
 assert.ok(stylesSource.includes('.content-grid.preview-visible'));
 assert.ok(stylesSource.includes('.preview-panel[hidden] { display: none; }'));
 
-assert.ok(specification.includes('local candidate / 未採用 / 未公開'));
+assert.ok(specification.includes('adopted / published / representative image QA pending'));
 assert.ok(specification.includes('髪、手足、衣装を画面外へ切る構図'));
 assert.ok(specification.includes('localStorageキー`idspf:v0.2:form-state`を維持'));
 

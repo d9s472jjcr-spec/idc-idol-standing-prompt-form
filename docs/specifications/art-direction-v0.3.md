@@ -1,6 +1,6 @@
 # ART DIRECTION v0.3: Standing-Compatible Integration
 
-- 状態: `local candidate / 未採用 / 未公開`
+- 状態: `adopted / published / representative image QA pending`
 - 識別子: `idol-standing-style-v0.3-art-direction`
 - 基礎版: `idol-standing-style-v0.2-central-target`
 - 対象: アイドルゲーム用・人物1人・全身立ち絵
