@@ -110,3 +110,13 @@
 - Missing or unknown option mappings fail closed during initialization and regression validation.
 - Post-generation QA is a manual review aid; completing checks does not adopt or publish an image.
 - Cropped full-body framing, multiple subjects, and unselected weather, wetness, or materials remain outside the standing-form scope.
+
+## Art Direction v0.3.1
+
+- v0.3.1 is an immutable additive version; v0.3 remains available and unchanged.
+- Product scope stays at one character, complete full-body framing, 22 inputs, 10 expressions, 4 lighting options, and the existing Master/storage compatibility boundary.
+- The correction is limited to eye geometry, upper eyelashes, nose rendering, and their manual QA checks.
+- Upper lashes are treated as one colored graphic mass integrated with the upper lid, with weight concentrated in the outer third.
+- Nose depiction follows the selected light: a small rounded-triangle or leaf-shaped light mark plus restrained warm modeling, or a compact warm dot/short line under flat light.
+- Three fixed representative cases and their exact prompts are versioned in the repository.
+- Publication requires all three images to pass the 20-item manual QA; all three passed on the first generation.
