@@ -1,7 +1,7 @@
 # Progress
 
 - Updated: 2026-08-01
-- Current phase: Art Direction v0.3 published; representative image-output QA pending
+- Current phase: Art Direction v0.3.1 candidate passed representative image-output QA; publication pending
 
 | Work item | Status |
 |---|---|
@@ -16,7 +16,7 @@
 | Copy and TXT download | Complete |
 | Underwear safety rule | Complete; browser tested |
 | Browser E2E test | Complete |
-| Prompt image-output QA | Pending |
+| Prompt image-output QA | Complete for v0.3.1 representative set: 3 / 3 passed |
 | Static hosting | Complete; GitHub Pages published |
 | Google Drive operational test | Pending |
 
@@ -37,4 +37,19 @@
 
 ## Next action
 
-Run representative image generation QA as the next recommended work unit. Use the 17-item checklist to review the generated images without treating publication alone as image-output quality evidence.
+Publish Art Direction v0.3.1 through review, merge, and GitHub Pages; then record the verified live state.
+
+## Art Direction v0.3.1
+
+| Work item | Status |
+|---|---|
+| Immutable version and specification | Candidate implemented; v0.3 retained |
+| Eye geometry correction | Implemented |
+| Upper-eyelash correction | Implemented |
+| Nose-rendering correction | Implemented |
+| Selection-linked direction mappings | 61 / 61 passed |
+| Post-generation QA | 20 items implemented |
+| Four-page UI and generation-only Prompt area | Passed locally at desktop and 390px |
+| Representative image-output QA | 3 / 3 passed on first generation |
+| Stored evidence | 3 exact prompts, 3 generated PNGs, one QA report |
+| Commit / push / PR / Pages | Pending |

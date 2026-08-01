@@ -13,9 +13,6 @@ import {
 const root = new URL('../', import.meta.url);
 const characterMaster = JSON.parse(await readFile(new URL('data/master/character-master.json', root), 'utf8'));
 const sceneMaster = JSON.parse(await readFile(new URL('data/master/scene-master.json', root), 'utf8'));
-const appSource = await readFile(new URL('src/app-v2.js', root), 'utf8');
-const indexSource = await readFile(new URL('index.html', root), 'utf8');
-const stylesSource = await readFile(new URL('styles.css', root), 'utf8');
 const specification = await readFile(new URL('docs/specifications/art-direction-v0.3.md', root), 'utf8');
 
 assert.equal(STYLE_LOCK_VERSION, 'idol-standing-style-v0.3-art-direction');
@@ -81,33 +78,11 @@ assert.equal(ART_DIRECTION_QA_GROUPS.length, 4);
 assert.equal(qaItems.length, 17);
 assert.equal(new Set(qaItems).size, qaItems.length);
 
-assert.equal((appSource.match(/【SELECTED ART DIRECTION：\$\{STYLE_LOCK_VERSION\}】/g) || []).length, 1);
-assert.ok(appSource.includes("const STORAGE_KEY = 'idspf:v0.2:form-state'"));
-assert.ok(appSource.includes('【下着カテゴリ安全条件】'));
-assert.ok(appSource.includes('setArtDirectionQaVisible(true)'));
-assert.ok(appSource.includes('setArtDirectionQaVisible(false)'));
-assert.ok(appSource.includes("const tabOrder = ['appearance', 'body_outfit', 'scene', 'generate']"));
-assert.ok(appSource.includes("sectionIds: ['face_eye_skin', 'hair']"));
-assert.ok(appSource.includes("sectionIds: ['body', 'outfit']"));
-assert.ok(appSource.includes("const previewVisible = resolved === 'generate'"));
-assert.ok(appSource.includes("classList.toggle('preview-visible', previewVisible)"));
-assert.ok(!appSource.includes("intro: '基本情報'"));
-
-assert.ok(indexSource.includes('v0.3-art-direction'));
-assert.ok(indexSource.includes('id="art-direction-qa"'));
-assert.ok(indexSource.includes('チェック完了は画像の採用・公開を意味しません'));
-assert.ok(indexSource.includes('<span id="current-page-step">1 / 4</span>'));
-assert.ok(indexSource.includes('<aside class="preview-panel" aria-label="出力プレビュー" hidden>'));
-assert.ok(!indexSource.includes('id="panel-intro"'));
-assert.ok(!indexSource.includes('>基本情報<'));
-assert.ok(stylesSource.includes('.content-grid.preview-visible'));
-assert.ok(stylesSource.includes('.preview-panel[hidden] { display: none; }'));
-
 assert.ok(specification.includes('adopted / published / representative image QA pending'));
 assert.ok(specification.includes('髪、手足、衣装を画面外へ切る構図'));
 assert.ok(specification.includes('localStorageキー`idspf:v0.2:form-state`を維持'));
 
-console.log('Art Direction v0.3 regression: 4 pages, generation-only Prompt UI, 61 mapped options, 17 QA checks, and compatibility boundaries passed.');
+console.log('Art Direction v0.3 historical regression: 61 mapped options, 17 QA checks, and immutable prompt rules passed.');
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

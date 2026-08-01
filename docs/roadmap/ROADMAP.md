@@ -17,7 +17,7 @@
 - [x] Timestamped `prompt.txt` can be downloaded.
 - [x] Underwear category applies adult, non-sexual safety constraints.
 - [x] Browser end-to-end test is completed.
-- [ ] Prompt output is reviewed with representative character cases.
+- [x] Prompt output is reviewed with representative character cases for v0.3.1.
 - [x] GitHub Pages or equivalent static hosting is enabled.
 - [ ] Google Drive save workflow is verified end to end.
 
@@ -39,3 +39,15 @@
 - Add category-specific outfit prompt tuning.
 - Add regression tests for all Master options.
 - Do not add event CG, live shot, three-view, or character identity reproduction to MVP.
+
+## Art Direction v0.3.1
+
+- [x] Add an immutable v0.3.1 while retaining v0.3.
+- [x] Correct eye geometry, upper eyelashes, and nose rendering.
+- [x] Expand post-generation QA from 17 to 20 checks.
+- [x] Preserve the 22-input and 61-option compatibility boundary.
+- [x] Pass local browser regression at desktop and 390px.
+- [x] Generate and retain three representative prompt/image pairs.
+- [x] Pass all representative images against the 20-item checklist.
+- [ ] Merge the implementation and verify GitHub Pages.
+- [ ] Record v0.3.1 as adopted and published after live verification.
