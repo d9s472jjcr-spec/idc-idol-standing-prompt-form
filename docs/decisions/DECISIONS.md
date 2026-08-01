@@ -11,6 +11,13 @@
 
 ## Input structure
 
+### UI pages
+
+- The form has exactly four pages: Face / eyes / skin / hair, Body / outfit, Scene, and Generate.
+- There is no separate basic-information or introduction page.
+- Prompt preview, generation controls, copy, TXT download, and post-generation QA are visible only on the Generate page.
+- Grouping fields into pages does not change the 22 required inputs, Master data, saved input shape, or prompt order.
+
 ### Character
 
 - Face / eyes / skin
@@ -92,3 +99,14 @@
 - Expression is limited to neutral or gentle smile.
 - Pose, background, and lighting are forced to basic standing, white background, and bright studio light.
 - Provocative posing, emphasis on breasts or buttocks, transparency, undressing, clothing displacement, fetishistic or sexual staging are prohibited.
+
+## Art Direction v0.3 local candidate
+
+- State is `local candidate / 未採用 / 未公開`.
+- Selected Character Master and Scene Master values remain authoritative.
+- The candidate keeps one subject, full-body framing, the existing 22 required inputs, and `idspf:v0.2:form-state`.
+- Universal drawing rules belong to STYLE LOCK.
+- Expression, pose, background, lighting, and outfit-specific rules belong to a deterministic `SELECTED ART DIRECTION` block.
+- Missing or unknown option mappings fail closed during initialization and regression validation.
+- Post-generation QA is a manual review aid; completing checks does not adopt or publish an image.
+- Cropped full-body framing, multiple subjects, and unselected weather, wetness, or materials remain outside the standing-form scope.

@@ -16,14 +16,26 @@
 - [x] Prompt can be copied.
 - [x] Timestamped `prompt.txt` can be downloaded.
 - [x] Underwear category applies adult, non-sexual safety constraints.
-- [ ] Browser end-to-end test is completed.
+- [x] Browser end-to-end test is completed.
 - [ ] Prompt output is reviewed with representative character cases.
-- [ ] GitHub Pages or equivalent static hosting is enabled.
+- [x] GitHub Pages or equivalent static hosting is enabled.
 - [ ] Google Drive save workflow is verified end to end.
+
+## Art Direction v0.3 local candidate
+
+- [x] Standing-compatible adoption boundary is documented.
+- [x] Fixed STYLE LOCK v0.3 candidate is implemented.
+- [x] All 61 expression, pose, background, lighting, and outfit options have deterministic direction mappings.
+- [x] Post-generation QA contains 17 manual checks.
+- [x] Character / Scene Master versions, 22 required inputs, and the v0.2 storage key remain compatible.
+- [x] Input UI is grouped into four pages and Prompt controls are limited to the Generate page.
+- [x] Local browser regression is completed.
+- [ ] Representative generated images are reviewed.
+- [ ] Candidate adoption, commit, push, and Pages publication are explicitly approved.
 
 ## Later work
 
-- Improve the fixed idol-game standing illustration style block from image tests.
+- Improve the fixed idol-game standing illustration style block from representative image tests.
 - Add category-specific outfit prompt tuning.
 - Add regression tests for all Master options.
 - Do not add event CG, live shot, three-view, or character identity reproduction to MVP.
